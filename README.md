@@ -1,36 +1,66 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# LaunchPath
 
-## Getting Started
+**Know what it takes to get an OAuth app approved before you build.**
 
-First, run the development server:
+A developer building an AI agent wants their users to connect an app. Before launch they may need their own OAuth app with the provider, sometimes reviewed for weeks. LaunchPath answers, per app: *can I start today, what needs my own OAuth app, what needs provider approval, how long is the hands-on work vs the wait, and what is still unknown*, with evidence on every claim.
+
+## How it works
+
+![Floorplan of LaunchPath: the home page and guide pages call the preflight and guide APIs, which use the engine (agent, Composio catalogue, setup probes, storage), which calls the Composio API, the Claude API and provider sites](docs/floorplan.svg)
+
+- **Pages:** `/` has the preflight box, guide library and explorer; `/guide/[id]` is the shareable guide.
+- **API:** `POST /api/preflight` streams the agent's progress and saves the guide; `/api/guide/[id]` returns it as JSON.
+- **Engine:** `agent.ts` runs the research loop and writes a typed guide; `composio.ts` reads the catalogue; `probe.ts` tries setup URLs.
+- **External:** Composio API (ground truth), Claude API (web search/fetch), provider consoles and OAuth endpoints.
+
+Flow: type an app → Composio facts → research + probes → guide at a shareable URL.
+
+<sub>Map updated 2026-12-05 from the code. Source: docs/floorplan.json</sub>
+
+## What it does
+
+1. **Integration explorer**: every OAuth toolkit in Composio's live catalogue, marked *Composio-managed* or *bring your own app*. At the time of writing that is 688 OAuth toolkits, **549 of which have no managed OAuth app**: the long tail is where developers get stuck.
+2. **Preflight (live agent)**: type any app name or website. The agent:
+   - pulls **ground truth from the Composio API** (auth schemes, managed availability, managed scopes vs all scopes, the fields your own app needs);
+   - researches **official provider docs** (web search + fetch) for review, verification, partner programs, quotas, user caps;
+   - **tries the setup entry points** (`probe_url`): opens the developer console / app-creation page and calls the OAuth authorize URL with a dummy client id, and records what happened (login wall, `invalid_client`, etc.). That's where the agent stops and you take over;
+   - writes a schema-validated guide and saves it at a shareable URL (`/guide/<id>`, plus `/api/guide/<id>` JSON so a coding agent can read the same plan).
+3. **Guide library**: pre-generated guides for apps with different setup challenges.
+
+Each guide leads with a one-line verdict, then: paths (managed vs own app, time to first connection vs time to public launch), dependency-ordered steps tagged *Composio handles / Agent can do / You do / Provider wait* with effort and wait separated, blockers with mitigations, requirements, what can run in parallel, **what we could not verify**, and an evidence log.
+
+## Key decisions
+
+- **Composio data is never generated.** Managed availability, scopes and required fields come from `GET /api/v3/toolkits/{slug}`. The model receives them as fixed facts and is told not to contradict them.
+- **Evidence labels, not a difficulty score.** Every claim is tagged `Composio API`, `Official docs`, `Tested by agent`, `Community report` or `Inferred`; a claim without a source is shown in red. "Unknown" is a valid answer.
+- **Effort ≠ wait.** "15 minutes of work, then 2–6 weeks of review" is the thing developers can't currently see. Steps carry both.
+- **Probes over pretending.** The agent can't (and shouldn't) log in to provider consoles with real accounts. Probing the public entry points still proves where a human must take over and catches real error behaviour.
+- **One agent loop + one structured-output call.** The research loop (web search, web fetch, probe tool) produces notes; a second call turns them into a typed guide. Simple, debuggable, no multi-agent orchestration.
+- **Scope:** depth over breadth. A few well-evidenced guides plus live generation for any app, rather than 100 shallow guides. Scaling to 100 is a batch run of `scripts/gen.mts`.
+
+## Verification
+
+See [VERIFICATION.md](VERIFICATION.md): a sample of generated claims checked by hand against provider docs, with what was right, corrected, or unverifiable.
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # fill in keys (see below)
+npm run dev                  # http://localhost:3000
+# regenerate library guides
+npx tsx --env-file=.env.local scripts/gen.mts "Google Calendar" "Slack"
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Environment:
+- `ANTHROPIC_API_KEY`: Claude API (model `claude-opus-5-5`, server web search/fetch).
+- `COMPOSIO_API_KEY` (project key, `ak_...`) **or** `COMPOSIO_USER_API_KEY` (from `composio login`, read-only catalogue use).
+- `BLOB_READ_WRITE_TOKEN` (optional, Vercel Blob): stores live-generated guides in production. Locally they go to `data/guides/`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Limitations
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Wait-time estimates come from docs and community reports, and can be stale. Each is labelled with its source.
+- Probes are unauthenticated HTTP requests; they show entry points and error behaviour, not a completed app registration.
+- Composio search is fuzzy; preflight only uses a toolkit on a confident name match, otherwise it researches the provider directly and says so.
+- A live preflight takes 2–4 minutes and costs a few cents to a dollar in API usage. No rate limiting or auth on the demo endpoint.
+- No credentials are stored or committed.

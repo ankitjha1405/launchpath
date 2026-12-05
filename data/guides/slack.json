@@ -1,0 +1,698 @@
+{
+  "id": "slack",
+  "query": "Slack",
+  "createdAt": "2026-12-05T09:50:09.954Z",
+  "model": "claude-opus-5-5",
+  "composio": {
+    "source": "composio-api",
+    "fetchedAt": "2026-12-05T09:48:39.211Z",
+    "slug": "slack",
+    "name": "Slack",
+    "appUrl": "https://slack.com/intl/en-in//",
+    "docsUrl": "https://api.slack.com/",
+    "description": "Slack is a channel-based messaging platform. With Slack, people can work together more effectively, connect all their software tools and services, and find the information they need to do their best work - all within a secure, enterprise-grade environment.",
+    "schemes": [
+      {
+        "name": "slack_oauth",
+        "mode": "OAUTH2",
+        "composioManaged": true,
+        "managedScopes": [
+          "calls:read",
+          "calls:write",
+          "channels:history",
+          "channels:read",
+          "channels:write",
+          "chat:write",
+          "dnd:read",
+          "dnd:write",
+          "emoji:read",
+          "files:read",
+          "files:write",
+          "groups:history",
+          "groups:read",
+          "groups:write",
+          "im:history",
+          "im:read",
+          "im:write",
+          "links:read",
+          "links:write",
+          "mpim:history",
+          "mpim:read",
+          "mpim:write",
+          "pins:read",
+          "pins:write",
+          "reactions:read",
+          "reactions:write",
+          "reminders:read",
+          "reminders:write",
+          "remote_files:read",
+          "remote_files:share",
+          "search:read.files",
+          "search:read.im",
+          "search:read.mpim",
+          "search:read.private",
+          "search:read.public",
+          "search:read.users",
+          "team:read",
+          "usergroups:read",
+          "usergroups:write",
+          "users.profile:read",
+          "users.profile:write",
+          "users:read",
+          "users:read.email",
+          "users:write",
+          "lists:read",
+          "lists:write"
+        ],
+        "allScopes": [
+          "admin",
+          "admin.apps:read",
+          "admin.apps:write",
+          "admin.conversations:read",
+          "admin.conversations:write",
+          "admin.invites:read",
+          "admin.teams:read",
+          "admin.teams:write",
+          "admin.users:read",
+          "admin.users:write",
+          "auditlogs:read",
+          "bookmarks:read",
+          "bookmarks:write",
+          "calls:read",
+          "calls:write",
+          "canvases:read",
+          "canvases:write",
+          "channels:history",
+          "channels:read",
+          "channels:write",
+          "channels:write.invites",
+          "channels:write.topic",
+          "chat:write",
+          "dnd:read",
+          "dnd:write",
+          "emoji:read",
+          "files:read",
+          "files:write",
+          "groups:history",
+          "groups:read",
+          "groups:write",
+          "groups:write.invites",
+          "groups:write.topic",
+          "identity.basic",
+          "identity:read",
+          "im:history",
+          "im:read",
+          "im:write",
+          "im:write.topic",
+          "links:write",
+          "lists:read",
+          "lists:write",
+          "mpim:history",
+          "mpim:read",
+          "mpim:write",
+          "mpim:write.topic",
+          "pins:read",
+          "pins:write",
+          "reactions:read",
+          "reactions:write",
+          "reminders:read",
+          "reminders:write",
+          "remote_files:read",
+          "remote_files:share",
+          "remote_files:write",
+          "search:read",
+          "search:read.files",
+          "search:read.im",
+          "search:read.mpim",
+          "search:read.private",
+          "search:read.public",
+          "search:read.users",
+          "stars:read",
+          "stars:write",
+          "team:read",
+          "usergroups:read",
+          "usergroups:write",
+          "users.profile:read",
+          "users.profile:write",
+          "users:read",
+          "users:read.email",
+          "users:write"
+        ],
+        "creationFields": [
+          {
+            "name": "client_id",
+            "displayName": "Client id",
+            "description": "Client id of the app",
+            "required": true
+          },
+          {
+            "name": "client_secret",
+            "displayName": "Client secret",
+            "description": "Client secret of the app",
+            "required": true
+          },
+          {
+            "name": "oauth_redirect_uri",
+            "displayName": "Redirect URI",
+            "description": "Add this Redirect URL to your app's OAuth allow list.",
+            "default": "https://backend.composio.dev/api/v1/auth-apps/add",
+            "required": false
+          },
+          {
+            "name": "scopes",
+            "displayName": "User Scopes",
+            "description": "Scopes to request from the user, comma separated",
+            "default": "calls:read,calls:write,channels:history,channels:read,channels:write,chat:write,dnd:read,dnd:write,emoji:read,files:read,files:write,groups:history,groups:read,groups:write,im:history,im:read,im:write,links:read,links:write,lists:read,lists:write,mpim:history,mpim:read,mpim:write,pins:read,pins:write,reactions:read,reactions:write,reminders:read,reminders:write,remote_files:read,remote_files:share,search:read,search:read.files,search:read.im,search:read.mpim,search:read.private,search:read.public,search:read.users,team:read,usergroups:read,usergroups:write,users.profile:read,users.profile:write,users:read,users:read.email,users:write",
+            "required": false
+          },
+          {
+            "name": "verification_token",
+            "displayName": "Verification Token",
+            "description": "Verification token required to verify the request is coming from slack. You can find it in the slack app settings just below the client id and secret. It is required to enable Slack triggers.",
+            "required": false
+          }
+        ],
+        "connectionFields": [
+          {
+            "name": "generic_id",
+            "displayName": "Slack Team ID",
+            "description": "Optional Slack workspace ID used to scope the OAuth authorize flow to a specific team. When provided, Slack will only allow installation in this workspace. Leave unset to let users pick any workspace they have access to.",
+            "required": false
+          }
+        ],
+        "authorizationUrl": "https://slack.com/oauth/v2/authorize",
+        "tokenUrl": "https://slack.com/api/oauth.v2.access"
+      }
+    ]
+  },
+  "probes": [
+    {
+      "url": "https://api.slack.com/apps?new_app=1",
+      "purpose": "App creation entry point",
+      "status": 200,
+      "finalUrl": "https://api.slack.com/apps?new_app=1",
+      "title": "Slack API: Applications | Slack",
+      "loginWall": false,
+      "at": "2026-12-05T09:48:47.034Z",
+      "observation": "HTTP 200"
+    },
+    {
+      "url": "https://slack.com/oauth/v2/authorize?client_id=dummy123&scope=channels:read&user_scope=search:read&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add",
+      "purpose": "OAuth authorize URL with dummy client_id",
+      "status": 200,
+      "finalUrl": "https://slack.com/oauth/v2/authorize?client_id=dummy123&scope=channels:read&user_scope=search:read&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add",
+      "title": "",
+      "loginWall": false,
+      "at": "2026-12-05T09:48:47.036Z",
+      "observation": "HTTP 200"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+      "title": "Rate limit changes for non-Marketplace apps"
+    },
+    {
+      "url": "https://github.com/orgs/community/discussions/162325",
+      "title": "Slack conversations.history only returns 15 messages even with limit: 100 · community · Discussion #162325 · GitHub"
+    },
+    {
+      "url": "https://api.slack.com/apis/rate-limits",
+      "title": "Rate Limits"
+    },
+    {
+      "url": "https://api.slack.com/changelog.rss",
+      "title": "Recent changes to the Slack platform"
+    },
+    {
+      "url": "https://www.rapidevelopers.com/api-automations/how-to-automate-slack-channel-reports-using-the-api",
+      "title": "How to Automate Slack Channel Reports using the API"
+    },
+    {
+      "url": "https://www.autonoly.com/limits/slack-api",
+      "title": "Slack API Rate Limits 2026: Tiers 1-4, 1 Message/Sec"
+    },
+    {
+      "url": "https://api-ceilings.github.io/theceiling/slack.html",
+      "title": "Slack API Rate Limits — Tier 1–4 (1–100+/min) per method per workspace (verified 2026-11-11)"
+    },
+    {
+      "url": "https://www.conferbot.com/blog/slack-conversations-history-rate-limit",
+      "title": "Slack conversations.history Rate Limit: 1 Request/Minute"
+    },
+    {
+      "url": "https://www.allanninal.dev/slack/non-marketplace-history-clamp/",
+      "title": "conversations.history clamped to 15 objects and 1 per minute"
+    },
+    {
+      "url": "https://docs.slack.dev/app-management/distribution/",
+      "title": "App lifecycle & distribution"
+    },
+    {
+      "url": "https://docs.slack.dev/reference/scopes/admin.usergroups.read/",
+      "title": "admin.usergroups:read scope"
+    },
+    {
+      "url": "https://slack.dev/java-slack-sdk/guides/app-distribution/",
+      "title": "App Distribution (OAuth)"
+    },
+    {
+      "url": "https://api.slack.com/slack-marketplace/using",
+      "title": "Distributing your app in the Slack Marketplace"
+    },
+    {
+      "url": "https://api.slack.com/start/distributing",
+      "title": "Distributing Slack apps"
+    },
+    {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/preparing-and-distributing-your-slack-app/get-to-know-the-slack-app-types",
+      "title": "Explore Slack App Types: Single vs. Distributed Apps - Trailhead"
+    },
+    {
+      "url": "https://api.slack.com/start/distributing/directory",
+      "title": "Distributing your app in the Slack App Directory"
+    },
+    {
+      "url": "https://api.slack.com/developer-policies",
+      "title": "Distributing your app in the Slack Marketplace"
+    },
+    {
+      "url": "https://api.slack.com/start/distributing/public",
+      "title": "Distributing your app publicly"
+    },
+    {
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+      "title": "Slack Marketplace review process"
+    },
+    {
+      "url": "https://api.slack.com/slack-marketplace/review-guide",
+      "title": "Slack Marketplace review guide"
+    },
+    {
+      "url": "https://docs.slack.dev/slack-marketplace/",
+      "title": "Slack Marketplace"
+    },
+    {
+      "url": "https://docs.slack.dev/changelog/tags/announcement/",
+      "title": "64 posts tagged with \"Announcement\""
+    },
+    {
+      "url": "https://trailhead.salesforce.com/content/learn/modules/slack-marketplace-app-submission/submit-your-app-to-the-slack-marketplace",
+      "title": "Submit and Publish Your App in the Slack Marketplace"
+    },
+    {
+      "url": "https://levelup.gitconnected.com/how-i-published-my-own-app-in-the-slack-marketplace-and-what-the-docs-didnt-tell-me-776e365d0426?gi=da66a26bb8b6",
+      "title": "How I Published My Own App in the Slack Marketplace (and What the Docs Didn’t Tell Me)"
+    },
+    {
+      "url": "https://api.slack.com/start/distributing/app-review-guide",
+      "title": "App Directory review guide"
+    },
+    {
+      "url": "https://cloudwars.com/cloud-wars-minute/slack-api-terms-update-restricts-data-exports-and-llm-usage/",
+      "title": "Slack API Terms Update Restricts Data Exports and LLM Usage - Cloud Wars"
+    },
+    {
+      "url": "https://www.computerworld.com/article/4005509/salesforce-changes-slack-api-terms-to-block-bulk-data-access-for-llms.html",
+      "title": "Salesforce changes Slack API terms to block bulk data access for LLMs"
+    },
+    {
+      "url": "https://sourcex.si/insights/can-you-still-export-slack-data-for-ai-after-the-2025-api-terms-change",
+      "title": "Slack API terms, LLM training and 2025 export limits"
+    },
+    {
+      "url": "https://zandigital.in/saas-api-terms-ai-walled-gardens",
+      "title": "Slack API Terms on AI: A Dated Ledger of SaaS Walled Gardens"
+    },
+    {
+      "url": "https://sourcex.si/insights/slacks-2025-api-terms-can-you-still-export-your-own-workspace",
+      "title": "Slack API terms: can owners still export?"
+    },
+    {
+      "url": "https://selldataexchange.com/rights/slack/",
+      "title": "License Slack Data to AI: What Slack's Terms Allow"
+    },
+    {
+      "url": "https://www.herworkcircle.com/data/guides/sell-slack-data-to-ai",
+      "title": "Can you sell Slack data to AI companies? What the terms say"
+    },
+    {
+      "url": "https://www.cloudspress.com/salesforces-slack-api-rules-restrict-bulk-exports-and-llm-training-but-not-all-ai-search/",
+      "title": "Slack API Terms Restrict Bulk Data Access and LLM Training"
+    },
+    {
+      "url": "https://sekin.in/salesforce-changed-slack-api-terms-to-restrict-bulk-data-access-and-llm-training/",
+      "title": "Slack API terms: What Salesforce’s bulk-data restrictions mean for AI"
+    },
+    {
+      "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+      "title": "Submission guidelines and requirements"
+    },
+    {
+      "url": "https://slack.com/ai-agents",
+      "title": "Slack AI Agents with Agentforce & Agentic AI"
+    },
+    {
+      "url": "https://slack.com/blog/news/ai-innovations-in-slack",
+      "title": "Announcing agents and AI innovations in Slack"
+    },
+    {
+      "url": "https://slack.com/intl/en-in/help/articles/33076000248851-Understand-AI-apps-in-Slack",
+      "title": "Work with AI agents in Slack"
+    },
+    {
+      "url": "https://www.agent-swarm.dev/blog/slack-ai-agents",
+      "title": "Slack AI Agents for Developers: Build, Deploy, Scale"
+    },
+    {
+      "url": "https://dev.to/sam_claassen/how-to-securely-connect-ai-agents-to-slack-risks-platforms-and-a-checklist-16ni",
+      "title": "How to securely connect AI agents to Slack: risks, platforms, and a checklist - DEV Community"
+    },
+    {
+      "url": "https://viktor.com/blog/best-ai-agents-for-slack",
+      "title": "7 Best AI Agents for Slack in 2026 (Compared)"
+    },
+    {
+      "url": "https://nhimg.org/slack-ai-and-agentforce-in-slack-security-guide",
+      "title": "Slack AI and Agents in Slack Security Guide"
+    },
+    {
+      "url": "https://viktor.com/blog/slack-marketplace-ai-agent",
+      "title": "Viktor Is Now on the Slack Marketplace (2026)"
+    },
+    {
+      "url": "https://slatehq.com/blog/slack-ai-agent-use-cases",
+      "title": "8 Slack AI Agent Use Cases in 2026"
+    }
+  ],
+  "guide": {
+    "app": "Slack",
+    "composioSlug": "slack",
+    "oneLineVerdict": "Works today with Composio managed OAuth; your own Slack app needs no review found to distribute to other workspaces, but non-Marketplace commercial apps are limited to 1 request/minute on conversations.history and conversations.replies unless Marketplace-approved (review takes 'at least a few weeks').",
+    "paths": [
+      {
+        "name": "Composio managed OAuth (prototype)",
+        "whenToUse": "Connect users right away to test agent flows; accept Composio branding and its managed scope list.",
+        "timeToFirstConnection": "Minutes",
+        "timeToPublicLaunch": "Unknown; rate-limit treatment of Composio's managed app not verified",
+        "limits": [
+          {
+            "text": "Managed scope list excludes search:read, admin, canvases, bookmarks and auditlogs:read scopes.",
+            "evidence": [
+              {
+                "kind": "composio_api",
+                "url": "",
+                "note": "managedScopes lacks search:read, admin.*, canvases:*, bookmarks:*, auditlogs:read; allScopes includes them"
+              }
+            ]
+          },
+          {
+            "text": "Connection can optionally be scoped to one workspace via Slack Team ID.",
+            "evidence": [
+              {
+                "kind": "composio_api",
+                "url": "",
+                "note": "When provided, Slack will only allow installation in this workspace."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Your own Slack OAuth app with public distribution (production, non-Marketplace)",
+        "whenToUse": "You need your own branding, extra scopes (admin, canvases, bookmarks, auditlogs) or Slack triggers.",
+        "timeToFirstConnection": "About 30-60 minutes hands-on",
+        "timeToPublicLaunch": "No calendar wait found for unlisted apps",
+        "limits": [
+          {
+            "text": "Commercially distributed apps created after May 29, 2025 are limited to 1 request per minute on conversations.history and conversations.replies unless Marketplace-approved.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+                "note": "commercially distributed apps created after May 29, 2025, and for net new installations of existing apps, will be limited to 1 request per minute, unless they are approved for the Slack Marketplace."
+              }
+            ]
+          },
+          {
+            "text": "Slack positions public distribution for pilots; commercial apps are advised to list on the Marketplace.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://docs.slack.dev/app-management/distribution/",
+                "note": "apps intended for commercial distribution should be submitted and approved for listing in the Slack Marketplace."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Slack Marketplace-approved app",
+        "whenToUse": "Commercial agent product that needs normal message-history rate limits.",
+        "timeToFirstConnection": "Same as own app (30-60 min)",
+        "timeToPublicLaunch": "At least a few weeks; exact estimate shown only on submission page",
+        "limits": [
+          {
+            "text": "Review cannot be skipped or accelerated.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+                "note": "We are unable to skip or accelerate the review process in order to coordinate with your launch."
+              }
+            ]
+          },
+          {
+            "text": "Apps that use Slack data to train LLMs or provide only an MCP server without meaningful in-Slack functionality are unsuitable.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+                "note": "use Slack data to train Large Language Models (LLMs) ... provide only an MCP server without meaningful in-Slack functionality."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Connect via Composio managed OAuth",
+        "detail": "Use the slack_oauth scheme with Composio-managed credentials; optionally pass Slack Team ID to lock to one workspace.",
+        "owner": "composio",
+        "activeEffort": "5-10 min",
+        "waitTime": "none",
+        "dependsOn": [],
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "slack_oauth, OAUTH2, composioManaged: true"
+          }
+        ]
+      },
+      {
+        "title": "Create a Slack app",
+        "detail": "Open api.slack.com/apps?new_app=1 while signed into a Slack workspace and create the app. Page loads without a login redirect, but creation likely requires sign-in.",
+        "owner": "developer",
+        "activeEffort": "5 min",
+        "waitTime": "none",
+        "dependsOn": [],
+        "evidence": [
+          {
+            "kind": "probed",
+            "url": "https://api.slack.com/apps?new_app=1",
+            "note": "HTTP 200, no login wall"
+          },
+          {
+            "kind": "official_docs",
+            "url": "https://docs.slack.dev/app-management/distribution/",
+            "note": "When you create a Slack app, it resides in one workspace."
+          }
+        ]
+      },
+      {
+        "title": "Add user scopes and Composio redirect URI",
+        "detail": "Add the needed user scopes and add https://backend.composio.dev/api/v1/auth-apps/add to the OAuth redirect allow list.",
+        "owner": "agent",
+        "activeEffort": "10-15 min",
+        "waitTime": "none",
+        "dependsOn": [
+          1
+        ],
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "Add this Redirect URL to your app's OAuth allow list."
+          }
+        ]
+      },
+      {
+        "title": "Activate Public Distribution",
+        "detail": "Under 'Share Your App with Other Workspaces', make sure all four sections have green checks, then click Activate Public Distribution.",
+        "owner": "developer",
+        "activeEffort": "10 min",
+        "waitTime": "none",
+        "dependsOn": [
+          2
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://docs.slack.dev/app-management/distribution/",
+            "note": "make sure all four sections have the green check. Then click the green Activate Public Distribution button"
+          }
+        ]
+      },
+      {
+        "title": "Copy credentials into Composio auth config",
+        "detail": "Enter client_id, client_secret, optional scopes, and verification_token (required for Slack triggers).",
+        "owner": "developer",
+        "activeEffort": "5-10 min",
+        "waitTime": "none",
+        "dependsOn": [
+          2
+        ],
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "Verification token ... It is required to enable Slack triggers."
+          }
+        ]
+      },
+      {
+        "title": "(Optional) Submit to Slack Marketplace",
+        "detail": "Submit for review to escape the 1 req/min limit; include AI model disclosure if exposing Slack users to an LLM. Check estimate on the submission page.",
+        "owner": "developer",
+        "activeEffort": "Unknown",
+        "waitTime": "At least a few weeks (exact unknown)",
+        "dependsOn": [
+          3
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://api.slack.com/slack-marketplace/review-guide",
+            "note": "strongly recommend that the timeline for an app's launch includes your app's submission and review as a milestone with at least a few weeks to spare"
+          },
+          {
+            "kind": "official_docs",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+            "note": "Model used if your app exposes Slack users to a LLM"
+          }
+        ]
+      },
+      {
+        "title": "Marketplace review",
+        "detail": "Wait on Slack's review.",
+        "owner": "provider",
+        "activeEffort": "none",
+        "waitTime": "At least a few weeks",
+        "dependsOn": [
+          5
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-review-guide/",
+            "note": "We are unable to skip or accelerate the review process in order to coordinate with your launch."
+          }
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "risk": "1 request/minute limit on conversations.history and conversations.replies for non-Marketplace commercial apps",
+        "whyItMatters": "An agent reading message history will be very slow.",
+        "mitigation": "Submit to Marketplace early; prototype on managed path meanwhile.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://docs.slack.dev/changelog/2025/05/29/rate-limit-changes-for-non-marketplace-apps/",
+            "note": "will be limited to 1 request per minute, unless they are approved for the Slack Marketplace."
+          },
+          {
+            "kind": "official_docs",
+            "url": "https://api.slack.com/apis/rate-limits",
+            "note": "Beginning September 2, 2025, existing installations and apps that are not Marketplace-approved will be subject to the new posted limits."
+          }
+        ]
+      },
+      {
+        "risk": "Agent-backend app may not qualify for Marketplace",
+        "whyItMatters": "MCP-only or LLM-training apps are listed as unsuitable, blocking the main route around the rate limit.",
+        "mitigation": "Build meaningful in-Slack functionality and do not train LLMs on Slack data.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+            "note": "provide only an MCP server without meaningful in-Slack functionality."
+          }
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "text": "A Slack workspace account to create the app (likely; not confirmed by probe).",
+        "evidence": [
+          {
+            "kind": "inferred",
+            "url": "",
+            "note": "Creation page returned 200 without login redirect; sign-in requirement unconfirmed"
+          }
+        ]
+      },
+      {
+        "text": "client_id and client_secret for own-app path; verification_token for triggers.",
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "client_id and client_secret required: true"
+          }
+        ]
+      },
+      {
+        "text": "For Marketplace: AI model disclosure if exposing users to an LLM.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
+            "note": "Model used if your app exposes Slack users to a LLM"
+          }
+        ]
+      }
+    ],
+    "canDoInParallel": [
+      "Prototype on Composio managed OAuth while creating your own Slack app",
+      "Prepare Marketplace submission materials while testing your own app with public distribution"
+    ],
+    "agentVsHuman": {
+      "agentCan": [
+        "Configure scopes and redirect URI in app settings",
+        "Fill Composio auth config fields",
+        "Read Slack docs and Marketplace guidelines"
+      ],
+      "youMust": [
+        "Sign into Slack and create the app",
+        "Activate Public Distribution",
+        "Copy client secret and verification token",
+        "Submit to Marketplace and answer reviewer"
+      ]
+    },
+    "uncertain": [
+      "Whether single-workspace internal apps are exempt from the 1 req/min limit",
+      "Whether the Sept 2, 2025 date for existing installations moved",
+      "15 messages per request cap (community-only source: github.com/orgs/community/discussions/162325)",
+      "Current Marketplace review wait time",
+      "What Slack shows for an invalid client_id (probe returned 200, no error text captured)",
+      "Exact API terms wording on LLM training and bulk export (press only, not verified against official terms)",
+      "Whether app creation requires sign-in (probe saw no login wall)",
+      "Whether Composio's managed app is Marketplace-approved or subject to the rate limit",
+      "search:read appears in Composio's default scope string but not the managed scope list; effect unknown"
+    ],
+    "nextAction": "Connect a test workspace through Composio managed OAuth now, and in parallel create your own Slack app at api.slack.com/apps?new_app=1 to evaluate Marketplace eligibility."
+  }
+}

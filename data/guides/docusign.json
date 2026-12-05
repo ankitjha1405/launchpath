@@ -1,0 +1,681 @@
+{
+  "id": "docusign",
+  "query": "DocuSign",
+  "createdAt": "2026-12-05T09:52:03.021Z",
+  "model": "claude-opus-5-5",
+  "composio": {
+    "source": "composio-api",
+    "fetchedAt": "2026-12-05T09:50:10.697Z",
+    "slug": "docusign",
+    "name": "DocuSign",
+    "appUrl": "https://www.docusign.com",
+    "docsUrl": "https://developers.docusign.com/docs/esign-rest-api/reference/",
+    "description": "DocuSign provides eSignature and digital agreement solutions, enabling businesses to send, sign, track, and manage documents electronically",
+    "schemes": [
+      {
+        "name": "DOCUSIGN_OAUTH2",
+        "mode": "OAUTH2",
+        "composioManaged": false,
+        "managedScopes": [],
+        "allScopes": [],
+        "creationFields": [
+          {
+            "name": "client_id",
+            "displayName": "Client id",
+            "description": "Client id of the app",
+            "required": true
+          },
+          {
+            "name": "client_secret",
+            "displayName": "Client secret",
+            "description": "Client secret of the app",
+            "required": true
+          },
+          {
+            "name": "full",
+            "displayName": "Authorization URL",
+            "description": "The auth URL for the DocuSign API, e.g., 'https://account.docusign.com'",
+            "default": "https://account.docusign.com",
+            "required": true
+          },
+          {
+            "name": "oauth_redirect_uri",
+            "displayName": "Redirect URI",
+            "description": "Add this Redirect URL to your app's OAuth allow list.",
+            "default": "https://backend.composio.dev/api/v1/auth-apps/add",
+            "required": false
+          },
+          {
+            "name": "scopes",
+            "displayName": "Scopes",
+            "description": "Scopes to request from the user, comma separated",
+            "default": "signature,impersonation",
+            "required": false
+          }
+        ],
+        "connectionFields": [],
+        "authorizationUrl": "https://account.docusign.com/oauth/auth",
+        "tokenUrl": "https://account.docusign.com/oauth/token"
+      }
+    ]
+  },
+  "probes": [
+    {
+      "url": "https://admin-d.docusign.com/apps-and-keys",
+      "purpose": "Demo developer console Apps and Keys page (where integration key is created)",
+      "status": null,
+      "finalUrl": "https://admin-d.docusign.com/apps-and-keys",
+      "title": "",
+      "loginWall": false,
+      "at": "2026-12-05T09:50:21.726Z",
+      "observation": "unreachable: fetch failed"
+    },
+    {
+      "url": "https://account.docusign.com/oauth/auth?response_type=code&scope=signature&client_id=00000000-0000-0000-0000-000000000000&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add",
+      "purpose": "Production OAuth authorize URL with dummy client_id",
+      "status": 200,
+      "finalUrl": "https://account.docusign.com/oauth/auth?response_type=code&scope=signature&client_id=00000000-0000-0000-0000-000000000000&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add",
+      "title": "Docusign",
+      "loginWall": false,
+      "at": "2026-12-05T09:50:21.728Z",
+      "observation": "HTTP 200"
+    },
+    {
+      "url": "https://go.docusign.com/o/sandbox/",
+      "purpose": "Free developer account signup page",
+      "status": 200,
+      "finalUrl": "https://www.docusign.com/developers/sandbox",
+      "title": "Docusign Developer Account",
+      "loginWall": false,
+      "at": "2026-12-05T09:50:21.730Z",
+      "observation": "HTTP 200; redirected to https://www.docusign.com/developers/sandbox; page says: \"error\",\"title\":\"unexpectedError\",\"content\":{\"nodeType\":\"document\",\"data\":{},\"content\":[{\"nodeType\":\"parag\""
+    },
+    {
+      "url": "https://account-d.docusign.com/oauth/auth?response_type=code&scope=signature&client_id=00000000-0000-0000-0000-000000000000&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add",
+      "purpose": "Demo OAuth authorize URL with dummy client_id",
+      "status": 200,
+      "finalUrl": "https://account-d.docusign.com/oauth/auth?response_type=code&scope=signature&client_id=00000000-0000-0000-0000-000000000000&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add",
+      "title": "Docusign",
+      "loginWall": false,
+      "at": "2026-12-05T09:50:21.729Z",
+      "observation": "HTTP 200"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://docs.cmicglobal.com/portal/Content/E_Reference_Material/DocuSign_Integration/Reference/Authentication/Go-Live_Process.htm",
+      "title": "DocuSign Integration - Go-Live Process for Promoting the Integration Key to PROD"
+    },
+    {
+      "url": "https://support.databuzz.com.au/article/520-docusign-integration-go-live-process",
+      "title": "DocuSign Integration Go Live Process - Databuzz Knowledge Base"
+    },
+    {
+      "url": "https://community.docusign.com/go-live-70/no-more-20-api-calls-introducing-the-streamlined-integration-go-live-experience-in-apps-keys-25623",
+      "title": "No More 20 API Calls: Introducing the Streamlined Integration Go-Live Experience in Apps & Keys 🚀"
+    },
+    {
+      "url": "https://community.docusign.com/configuration-11/question-regarding-go-live-2732",
+      "title": "question regarding go live"
+    },
+    {
+      "url": "https://community.docusign.com/developer-59/index15.html?elqTrackId=b50ddf57ee314910aae715fe8c308750&elqTrack=true",
+      "title": "Developer"
+    },
+    {
+      "url": "https://www.docusign.com/blog/developers/the-trenches-configuring-and-troubleshooting-your-docusign-third-party-integration",
+      "title": "From the Trenches: Configuring and troubleshooting your Docusign third-party integration"
+    },
+    {
+      "url": "https://docs.stackai.com/workflow-builder/apps/docusign",
+      "title": "Docusign"
+    },
+    {
+      "url": "https://www.docusign.com/blog/developers/the-trenches-go-live-failures",
+      "title": "From the Trenches: Go-live failures"
+    },
+    {
+      "url": "https://community.docusign.com/developer-tools-175/go-live-process-takes-very-long-and-is-declined-eventually-without-further-information-22283",
+      "title": "Go-Live Process takes very long and is declined eventually without further information"
+    },
+    {
+      "url": "https://community.docusign.com/developer-tools-175/urgent-technical-review-passed-but-account-eligibility-issue-account-id-26427",
+      "title": "URGENT: Technical Review Passed but Account Eligibility Issue - Account ID: *******"
+    },
+    {
+      "url": "https://support.docusign.com/s/articles/DocuSign-Developer-FAQs-Integration-Keys-and-Go-Live?language=en_US",
+      "title": "Docusign Developer FAQ: Integration Keys and Go Live"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+      "title": "Go-Live"
+    },
+    {
+      "url": "https://developers.docusign.com/partner/go-live/",
+      "title": "Go-Live for ISVs"
+    },
+    {
+      "url": "https://community.docusign.com/go-live-70/assistance-needed-issues-with-go-live-process-and-missing-integration-key-in-docusign-22399",
+      "title": "Assistance Needed: Issues with Go Live Process and Missing Integration Key in DocuSign"
+    },
+    {
+      "url": "https://developers.docusign.com/partner/isv-faq/",
+      "title": "ISV FAQ"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/maestro-api/publishing-go-live/",
+      "title": "Publishing and Go-Live"
+    },
+    {
+      "url": "https://www.docusign.com/blog/developers/dsdev-from-the-trenches-your-apps-approved-for-go-live-now-configure-your-production-account",
+      "title": "From the Trenches: Your app's approved for go-live: now configure your production account!"
+    },
+    {
+      "url": "https://fluidlabs.com/playbook/docusign-api-integration",
+      "title": "Docusign API Integration, Step by Step"
+    },
+    {
+      "url": "https://community.docusign.com/developer-tools-175/error-when-selecting-the-client-account-for-promoting-the-app-to-production-24839",
+      "title": "Error when selecting the client account for promoting the app to production."
+    },
+    {
+      "url": "https://developers.docusign.com/platform/go-live",
+      "title": "Docusign Go-Live"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/clm-api/go-live/",
+      "title": "Go-Live"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/admin-api/go-live",
+      "title": "Go-Live"
+    },
+    {
+      "url": "https://community.docusign.com/developer-tools-175/need-guidance-moving-docusign-integration-from-developer-demo-to-production-after-purchasing-developer-starter-plan-26739",
+      "title": "Need guidance moving DocuSign integration from developer demo to production after purchasing Developer Starter plan"
+    },
+    {
+      "url": "https://community.docusign.com/developer-tools-175/no-more-20-api-calls-introducing-the-streamlined-integration-go-live-experience-in-apps-keys-25623",
+      "title": "No More 20 API Calls: Introducing the Streamlined Integration Go-Live Experience in Apps & Keys 🚀"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/click-api/click101/rules-and-limits",
+      "title": "API rules and resource limits"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/esign-rest-api/esign101/rules-and-limits",
+      "title": "eSignature API rules and resource limits"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/admin-api/admin101/rules-and-limits/",
+      "title": "Rules and resource limits"
+    },
+    {
+      "url": "https://developers.docusign.com/platform/resource-limits",
+      "title": "API resource limits"
+    },
+    {
+      "url": "https://developers.docusign.com/tools/api-usage-center/limit-management",
+      "title": "API limit management"
+    },
+    {
+      "url": "https://developers.docusign.com/partner/integration-guide/api-usage-issues/",
+      "title": "Testing best practices"
+    },
+    {
+      "url": "https://support.docusign.com/s/articles/DocuSign-Developer-FAQs-Templates-Envelopes-and-Connect?language=en_US",
+      "title": "FAQ: Docusign Developer Templates, Envelopes, and Connect"
+    },
+    {
+      "url": "https://www.docusign.com/legal/terms-and-conditions/developers",
+      "title": "DocuSign Inc. Developer Terms and Conditions"
+    },
+    {
+      "url": "https://signb.ee/blog/docusign-api-pricing-explained",
+      "title": "DocuSign API Pricing 2026: The Envelope Limit Trap & True Costs"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/esign-rest-api/sdks/java/auth/",
+      "title": "Java SDK authentication"
+    },
+    {
+      "url": "https://developers.docusign.com/platform/auth/reference/scopes/",
+      "title": "Authentication scopes"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/esign-rest-api/sdks/php/auth",
+      "title": "PHP SDK authentication"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/esign-rest-api/sdks/csharp/auth",
+      "title": "C# SDK authentication"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/admin-api/admin101/auth",
+      "title": "Authentication"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/clm-api/clm101/auth/",
+      "title": "CLM Authentication Overview"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/esign-rest-api/esign101/auth",
+      "title": "Authentication"
+    },
+    {
+      "url": "https://developers.docusign.com/platform/auth",
+      "title": "Authenticate"
+    },
+    {
+      "url": "https://support.docusign.com/s/articles/DocuSign-Developer-FAQs-General-Administration-and-Authentication?language=en_US",
+      "title": "FAQ: Docusign developer general administration and authentication"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/sdks/iam-java/",
+      "title": "IAM SDK - Java (beta)"
+    },
+    {
+      "url": "https://developers.docusign.com/docs/idevidence-api/go-live/",
+      "title": "Go-Live - ID Evidence API"
+    },
+    {
+      "url": "https://developers.docusign.com/platform/account",
+      "title": "Developer account"
+    },
+    {
+      "url": "https://community.docusign.com/esignature-api-63/skip-go-live-and-create-production-account-directly-21955",
+      "title": "Skip Go Live and create production account directly"
+    },
+    {
+      "url": "https://signb.ee/blog/docusign-developer-pricing-tiers-exposed",
+      "title": "DocuSign Developer Pricing Tiers Exposed: Real API Costs & Overages (2026)"
+    },
+    {
+      "url": "https://baslasolutions.com/insights/docusign-developer-account/",
+      "title": "Docusign Developer Account and Sandbox: Getting Started"
+    },
+    {
+      "url": "https://docusign.my.site.com/partner/s/article/DocuSign-Developer-FAQs-Integration-Keys-and-Go-Live",
+      "title": "Docusign Developer FAQ: Integration Keys and Go Live"
+    },
+    {
+      "url": "https://opsily.com/blog/docusign-developer-account-limitations",
+      "title": "DocuSign Developer Account Limitations: API Quotas & Go-Live"
+    }
+  ],
+  "guide": {
+    "app": "DocuSign",
+    "composioSlug": "docusign",
+    "oneLineVerdict": "No Composio-managed OAuth for DocuSign: you must create your own integration key (quick in the free developer environment, with Composio's Authorization URL set to account-d), and going to production requires DocuSign Go-Live with a paid production account and, for public multi-customer apps, Partner Program membership (review time unknown).",
+    "paths": [
+      {
+        "name": "Your own integration key in DocuSign developer environment (prototype)",
+        "whenToUse": "Testing and prototyping with Composio before Go-Live; only works against developer (demo) accounts.",
+        "timeToFirstConnection": "About 1-2 hours of hands-on work (per research estimate)",
+        "timeToPublicLaunch": "Not applicable; developer-environment keys don't work in production",
+        "limits": [
+          {
+            "text": "Composio has no managed app; you must supply client_id and client_secret.",
+            "evidence": [
+              {
+                "kind": "composio_api",
+                "url": "",
+                "note": "DOCUSIGN_OAUTH2 composioManaged: false; client_id and client_secret required"
+              }
+            ]
+          },
+          {
+            "text": "Composio's default Authorization URL is production; set it to https://account-d.docusign.com while testing.",
+            "evidence": [
+              {
+                "kind": "composio_api",
+                "url": "",
+                "note": "Authorization URL default: https://account.docusign.com"
+              },
+              {
+                "kind": "official_docs",
+                "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+                "note": "Developer login account-d, production login account"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Your own integration key promoted via Go-Live (production)",
+        "whenToUse": "Real users connecting their own DocuSign accounts.",
+        "timeToFirstConnection": "After Go-Live completes; automatic promotion may be immediate, manual review time unknown",
+        "timeToPublicLaunch": "Unknown; depends on paid account setup, Partner Program approval, identity verification and possible manual review",
+        "limits": [
+          {
+            "text": "Requires a paid production account to manage the app.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+                "note": "A paid production account that will serve as the management account for the app in the production environment. ISV partners can apply for a free IK management account via the partner program."
+              }
+            ]
+          },
+          {
+            "text": "Public integrations require the DocuSign Partner Program.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developers.docusign.com/platform/go-live",
+                "note": "You'll need to join the Docusign Partner Program to launch a public integration."
+              }
+            ]
+          },
+          {
+            "text": "Default rate limit 3,000 API calls/hour per DocuSign account, reset hourly.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developers.docusign.com/docs/esign-rest-api/esign101/rules-and-limits",
+                "note": "By default, each account has 3,000 API calls/hour as its limit."
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Sign up for a free DocuSign developer account",
+        "detail": "Use go.docusign.com/o/sandbox/ (redirects to docusign.com/developers/sandbox). Probe showed an 'unexpectedError' block, so it may need JavaScript or be temporarily broken.",
+        "owner": "developer",
+        "activeEffort": "10 min",
+        "waitTime": "none",
+        "dependsOn": [],
+        "evidence": [
+          {
+            "kind": "probed",
+            "url": "https://go.docusign.com/o/sandbox/",
+            "note": "HTTP 200; redirected to https://www.docusign.com/developers/sandbox; page contains unexpectedError"
+          }
+        ]
+      },
+      {
+        "title": "Create integration key and secret, add Composio redirect URI",
+        "detail": "In Apps and Keys (admin-d.docusign.com/apps-and-keys), create an integration key, generate a secret, and add https://backend.composio.dev/api/v1/auth-apps/add as a redirect URI. Requires a logged-in human.",
+        "owner": "developer",
+        "activeEffort": "15 min",
+        "waitTime": "none",
+        "dependsOn": [
+          0
+        ],
+        "evidence": [
+          {
+            "kind": "probed",
+            "url": "https://admin-d.docusign.com/apps-and-keys",
+            "note": "unreachable: fetch failed"
+          },
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "Redirect URI default https://backend.composio.dev/api/v1/auth-apps/add"
+          }
+        ]
+      },
+      {
+        "title": "Create Composio auth config pointing at developer environment",
+        "detail": "Enter client_id/client_secret, set Authorization URL to https://account-d.docusign.com, and consider scopes 'signature' only for authorization-code flow.",
+        "owner": "agent",
+        "activeEffort": "10 min",
+        "waitTime": "none",
+        "dependsOn": [
+          1
+        ],
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "Scopes default signature,impersonation; Authorization URL default https://account.docusign.com"
+          },
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/docs/esign-rest-api/sdks/csharp/auth",
+            "note": "For eSignature REST API methods, use the signature scope. The impersonation scope is implied by the JWT Grant operation and does not need to be included."
+          }
+        ]
+      },
+      {
+        "title": "Test connection and make clean API calls in developer environment",
+        "detail": "Connect a developer account through Composio and exercise the API; making 20+ consecutive successful calls is a precaution (unconfirmed requirement).",
+        "owner": "agent",
+        "activeEffort": "30-60 min",
+        "waitTime": "none",
+        "dependsOn": [
+          2
+        ],
+        "evidence": [
+          {
+            "kind": "inferred",
+            "url": "",
+            "note": "Official pages require meeting API resource limits; 20-call figure only from community/third-party"
+          }
+        ]
+      },
+      {
+        "title": "Obtain paid production account with admin/developer user",
+        "detail": "Buy or set up a paid production account to manage the app (ISV partners may get a free IK management account via the Partner Program).",
+        "owner": "developer",
+        "activeEffort": "30 min",
+        "waitTime": "unknown",
+        "dependsOn": [],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "note": "A paid production account that will serve as the management account for the app in the production environment."
+          }
+        ]
+      },
+      {
+        "title": "Join DocuSign Partner Program (public integration)",
+        "detail": "Required if your users authorize with their own DocuSign accounts. Embedded integration instead needs a special license.",
+        "owner": "developer",
+        "activeEffort": "unknown",
+        "waitTime": "unknown",
+        "dependsOn": [],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "You'll need to join the Docusign Partner Program to launch a public integration."
+          }
+        ]
+      },
+      {
+        "title": "Complete identity verification",
+        "detail": "Account admin verifies identity; newer Developer Console flow requires it for most accounts, legacy flow may show 'Declined' with 'Verification required'.",
+        "owner": "developer",
+        "activeEffort": "unknown",
+        "waitTime": "unknown",
+        "dependsOn": [
+          4
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "requires account-level Identity Verification for most accounts"
+          }
+        ]
+      },
+      {
+        "title": "Submit Go-Live and choose classification",
+        "detail": "Pick Public integration (or Embedded). May auto-promote; otherwise 'Pending approval' / 'In Review'.",
+        "owner": "developer",
+        "activeEffort": "15 min",
+        "waitTime": "instant to unknown",
+        "dependsOn": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "Your integration may be eligible for automatic promotion to production without a Docusign review."
+          }
+        ]
+      },
+      {
+        "title": "Re-add secret and redirect URI in production; switch Composio to production",
+        "detail": "Secrets and redirect URIs are not copied. Re-add Composio redirect URI, update client_secret in Composio, set Authorization URL back to https://account.docusign.com.",
+        "owner": "developer",
+        "activeEffort": "15 min",
+        "waitTime": "none",
+        "dependsOn": [
+          7
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "Secrets and redirect URIs not copied to production"
+          }
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "risk": "Partner Program required for public integrations",
+        "whyItMatters": "Without it you can't launch to users with their own DocuSign accounts; no published timeline.",
+        "mitigation": "Apply early, in parallel with developer-environment testing.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "You'll need to join the Docusign Partner Program to launch a public integration."
+          }
+        ]
+      },
+      {
+        "risk": "Paid production account required",
+        "whyItMatters": "Go-Live cannot proceed without a management account.",
+        "mitigation": "Purchase a plan or obtain free IK management account via Partner Program.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "note": "ISV partners can apply for a free IK management account via the partner program."
+          }
+        ]
+      },
+      {
+        "risk": "Composio default Authorization URL is production",
+        "whyItMatters": "A pre-Go-Live key fails against account.docusign.com.",
+        "mitigation": "Set Authorization URL to https://account-d.docusign.com until Go-Live.",
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "default https://account.docusign.com"
+          }
+        ]
+      },
+      {
+        "risk": "Possible manual review",
+        "whyItMatters": "Unknown delay if flagged.",
+        "mitigation": "Meet resource limits, use OAuth 2.0, pick correct classification.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "status shows Pending approval, later In Review if flagged for manual review"
+          }
+        ]
+      },
+      {
+        "risk": "Support tickets need paid support plan or Partner membership",
+        "whyItMatters": "Limits help if Go-Live stalls.",
+        "mitigation": "Join Partner Program.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live/troubleshooting",
+            "note": "Support tickets need a paid support plan or Partner Program membership"
+          }
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "text": "Own DocuSign integration key (client_id) and secret",
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "client_id, client_secret required"
+          }
+        ]
+      },
+      {
+        "text": "Paid production account with admin or developer user",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/docs/esign-rest-api/go-live",
+            "note": "A paid production account that will serve as the management account for the app in the production environment."
+          }
+        ]
+      },
+      {
+        "text": "Partner Program membership for public integration (or special license for embedded)",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "You'll need to join the Docusign Partner Program to launch a public integration."
+          }
+        ]
+      },
+      {
+        "text": "Account-level identity verification",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developers.docusign.com/platform/go-live",
+            "note": "requires account-level Identity Verification for most accounts"
+          }
+        ]
+      }
+    ],
+    "canDoInParallel": [
+      "Developer-environment setup and testing (steps 0-3)",
+      "Buying/setting up paid production account",
+      "Partner Program application",
+      "Identity verification once production account exists"
+    ],
+    "agentVsHuman": {
+      "agentCan": [
+        "Fill Composio auth config fields",
+        "Run test API calls through Composio",
+        "Read DocuSign docs on scopes and limits"
+      ],
+      "youMust": [
+        "Sign up and log in to DocuSign developer console",
+        "Create integration key and secret",
+        "Purchase paid production account",
+        "Apply to Partner Program",
+        "Complete identity verification",
+        "Submit Go-Live and re-add production secret/redirect URI"
+      ]
+    },
+    "uncertain": [
+      "Whether 20 consecutive successful API calls are required before Go-Live (community and third-party sources only)",
+      "Manual review duration and Partner Program approval time",
+      "Whether requesting the impersonation scope in authorization-code flow causes problems",
+      "Polling and document-upload limits, token lifetimes, scopes page details",
+      "Conditions for admins to change the hourly rate limit",
+      "Whether the sandbox signup page is currently broken or just JS-rendered",
+      "Whether DocuSign validates client_id on the authorize page (probes returned 200 with no visible error)"
+    ],
+    "nextAction": "Sign up for a free DocuSign developer account, create an integration key with redirect URI https://backend.composio.dev/api/v1/auth-apps/add, and configure Composio with Authorization URL https://account-d.docusign.com; start the Partner Program application in parallel."
+  }
+}

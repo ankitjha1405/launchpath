@@ -1,0 +1,127 @@
+{
+ "title": "LaunchPath",
+ "subtitle": "OAuth app readiness guides for agent builders",
+ "wings": [
+  {
+   "name": "Pages",
+   "rooms": [
+    {
+     "id": "home",
+     "label": "/",
+     "note": "Preflight, library, explorer"
+    },
+    {
+     "id": "guide",
+     "label": "/guide/[id]",
+     "note": "Shareable guide + evidence"
+    }
+   ]
+  },
+  {
+   "name": "API",
+   "rooms": [
+    {
+     "id": "pre",
+     "label": "POST /api/preflight",
+     "note": "Streams agent progress"
+    },
+    {
+     "id": "gjson",
+     "label": "/api/guide/[id]",
+     "note": "Guide JSON for agents"
+    },
+    {
+     "id": "store",
+     "label": "store.ts",
+     "note": "data/guides or Vercel Blob"
+    }
+   ]
+  },
+  {
+   "name": "Engine (src/lib)",
+   "rooms": [
+    {
+     "id": "agent",
+     "label": "agent.ts",
+     "note": "Research loop + typed guide"
+    },
+    {
+     "id": "comp",
+     "label": "composio.ts",
+     "note": "Catalogue ground truth"
+    },
+    {
+     "id": "probe",
+     "label": "probe.ts",
+     "note": "Tries setup entry points"
+    }
+   ]
+  },
+  {
+   "name": "External",
+   "rooms": [
+    {
+     "id": "capi",
+     "label": "Composio API",
+     "note": "Toolkits, auth schemes"
+    },
+    {
+     "id": "claude",
+     "label": "Claude API",
+     "note": "Web search + fetch"
+    },
+    {
+     "id": "prov",
+     "label": "Provider sites",
+     "note": "Consoles, OAuth URLs"
+    }
+   ]
+  }
+ ],
+ "links": [
+  [
+   "home",
+   "pre"
+  ],
+  [
+   "home",
+   "guide"
+  ],
+  [
+   "pre",
+   "agent"
+  ],
+  [
+   "pre",
+   "store"
+  ],
+  [
+   "guide",
+   "store"
+  ],
+  [
+   "gjson",
+   "store"
+  ],
+  [
+   "agent",
+   "comp"
+  ],
+  [
+   "agent",
+   "probe"
+  ],
+  [
+   "agent",
+   "claude"
+  ],
+  [
+   "comp",
+   "capi"
+  ],
+  [
+   "probe",
+   "prov"
+  ]
+ ]
+}
