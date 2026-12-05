@@ -9,7 +9,7 @@ const hasBlob = () => !!process.env.BLOB_READ_WRITE_TOKEN;
 export async function saveGuide(g: StoredGuide) {
   if (hasBlob()) {
     const { put } = await import("@vercel/blob");
-    await put(`guides/${g.id}.json`, JSON.stringify(g), { access: "public", addRandomSuffix: false, contentType: "application/json" });
+    await put(`guides/${g.id}.json`, JSON.stringify(g), { access: "private", addRandomSuffix: false, allowOverwrite: true, contentType: "application/json" });
     return;
   }
   await fs.mkdir(DIR, { recursive: true });
@@ -22,10 +22,10 @@ export async function loadGuide(id: string): Promise<StoredGuide | null> {
     return JSON.parse(await fs.readFile(path.join(DIR, `${id}.json`), "utf8"));
   } catch {}
   if (hasBlob()) {
-    const { head } = await import("@vercel/blob");
+    const { get } = await import("@vercel/blob");
     try {
-      const meta = await head(`guides/${id}.json`);
-      return (await fetch(meta.url)).json();
+      const r = await get(`guides/${id}.json`, { access: "private" });
+      if (r?.statusCode === 200) return new Response(r.stream).json();
     } catch {}
   }
   return null;
