@@ -67,7 +67,7 @@ export default function Preflight() {
             kind: s.composioManaged ? "ok" : "warn",
             title: `${s.mode}: ${s.composioManaged ? "Composio-managed app available" : s.mode.includes("OAUTH") ? "bring your own OAuth app" : "each user supplies credentials"}`,
             sub: s.composioManaged
-              ? `${s.managedScopes.length} of ${s.allScopes.length} scopes covered by the managed app`
+              ? s.allScopes.length ? `${s.managedScopes.length} of ${s.allScopes.length} scopes covered by the managed app` : "Composio lists no scope data for this app"
               : s.creationFields.length ? `You'll need: ${s.creationFields.map((f) => f.displayName ?? f.name).join(", ")}` : undefined,
           });
         }

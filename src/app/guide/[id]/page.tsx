@@ -129,7 +129,7 @@ export default async function GuidePage({ params }: { params: Promise<{ id: stri
               {s.composio.schemes.map((sc) => (
                 <li key={sc.name}>
                   <span className="font-mono text-xs">{sc.mode}</span> · {sc.composioManaged ? <span className="text-mint">Composio-managed app</span> : <span className="text-amber">bring your own app</span>}
-                  {sc.composioManaged && <span className="text-muted"> · {sc.managedScopes.length} of {sc.allScopes.length} scopes</span>}
+                  {sc.composioManaged && sc.allScopes.length > 0 && <span className="text-muted"> · {sc.managedScopes.length} of {sc.allScopes.length} scopes</span>}
                   {sc.creationFields.length > 0 && <div className="text-xs text-dim">Your app needs: {sc.creationFields.map((f) => f.displayName ?? f.name).join(", ")}</div>}
                 </li>
               ))}
