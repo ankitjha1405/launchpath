@@ -14,42 +14,43 @@ export default function Explorer({ toolkits, guides }: { toolkits: ToolkitSummar
       return !s || t.name.toLowerCase().includes(s) || t.slug.includes(s);
     });
   }, [q, filter, toolkits]);
-  const byo = toolkits.filter((t) => !t.managedSchemes.some((m) => m.includes("OAUTH"))).length;
+
+  const tabs = [["all", "All"], ["managed", "Composio-managed"], ["byo", "Bring your own"]] as const;
 
   return (
-    <div>
-      <p className="mb-3 text-sm text-zinc-600 dark:text-zinc-400">
-        {toolkits.length} OAuth toolkits in Composio&apos;s catalogue. <b>{byo}</b> have no Composio-managed OAuth app, so you must create and get your own approved.
-      </p>
-      <div className="mb-3 flex flex-col gap-2 sm:flex-row">
-        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter apps" aria-label="Filter apps"
-          className="flex-1 rounded-lg border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700" />
-        <select value={filter} onChange={(e) => setFilter(e.target.value as typeof filter)} aria-label="Managed filter"
-          className="rounded-lg border border-zinc-300 bg-transparent px-3 py-2 dark:border-zinc-700">
-          <option value="all">All</option>
-          <option value="managed">Composio-managed OAuth</option>
-          <option value="byo">Bring your own OAuth app</option>
-        </select>
+    <div className="glass rounded-2xl p-4">
+      <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center">
+        <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter apps…" aria-label="Filter apps"
+          className="min-w-0 flex-1 rounded-xl border border-line bg-bg-2 px-4 py-2.5 placeholder:text-dim outline-none focus:border-mint" />
+        <div role="tablist" className="flex rounded-xl border border-line bg-bg-2 p-1 text-sm">
+          {tabs.map(([v, label]) => (
+            <button key={v} role="tab" aria-selected={filter === v} onClick={() => setFilter(v)}
+              className={`rounded-lg px-3 py-1.5 ${filter === v ? "bg-mint text-mint-ink" : "text-muted hover:text-text"}`}>
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="max-h-[28rem] overflow-auto rounded-xl border border-zinc-200 dark:border-zinc-800">
+      <p className="mb-2 px-1 text-xs text-dim">{rows.length} apps</p>
+      <div className="max-h-[30rem] overflow-auto rounded-xl border border-line">
         <table className="w-full text-sm">
-          <thead className="sticky top-0 bg-zinc-50 text-left dark:bg-zinc-900">
-            <tr><th className="p-2">App</th><th className="p-2">Auth schemes</th><th className="p-2">OAuth app</th><th className="p-2"></th></tr>
+          <thead className="sticky top-0 bg-card text-left text-xs uppercase tracking-wide text-dim">
+            <tr><th className="p-3">App</th><th className="hidden p-3 sm:table-cell">Auth schemes</th><th className="p-3">OAuth app</th><th className="p-3" /></tr>
           </thead>
           <tbody>
             {rows.map((t) => {
               const managed = t.managedSchemes.some((m) => m.includes("OAUTH"));
               return (
-                <tr key={t.slug} className="border-t border-zinc-100 dark:border-zinc-800">
-                  <td className="p-2 font-medium">{t.name}</td>
-                  <td className="p-2 text-xs text-zinc-500">{t.authSchemes.join(", ")}</td>
-                  <td className="p-2">
-                    <span className={`rounded px-2 py-0.5 text-xs ${managed ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300" : "bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300"}`}>
+                <tr key={t.slug} className="border-t border-line hover:bg-card-2">
+                  <td className="p-3 font-medium">{t.name}</td>
+                  <td className="hidden p-3 font-mono text-[11px] text-dim sm:table-cell">{t.authSchemes.join(", ")}</td>
+                  <td className="p-3">
+                    <span className={`rounded-full px-2.5 py-1 text-xs ${managed ? "bg-mint/10 text-mint" : "bg-amber/10 text-amber"}`}>
                       {managed ? "Composio-managed" : "Bring your own"}
                     </span>
                   </td>
-                  <td className="p-2 text-right">
-                    {guides[t.slug] ? <a href={`/guide/${guides[t.slug]}`} className="text-indigo-600 underline">Guide</a> : null}
+                  <td className="p-3 text-right">
+                    {guides[t.slug] && <a href={`/guide/${guides[t.slug]}`} className="text-mint hover:underline">Guide →</a>}
                   </td>
                 </tr>
               );

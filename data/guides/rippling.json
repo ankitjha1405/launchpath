@@ -1,0 +1,784 @@
+{
+  "id": "rippling",
+  "query": "Rippling",
+  "createdAt": "2026-12-06T01:01:46.032Z",
+  "model": "claude-opus-5-5",
+  "composio": {
+    "source": "composio-api",
+    "fetchedAt": "2026-12-06T00:59:28.568Z",
+    "slug": "rippling",
+    "name": "Rippling",
+    "appUrl": "https://www.rippling.com/",
+    "docsUrl": "https://developer.rippling.com/documentation/rest-api",
+    "description": "Rippling unifies HR, IT, and finance tasks, handling payroll, benefits, device management, and app provisioning under a single platform",
+    "schemes": [
+      {
+        "name": "rippling_oauth2",
+        "mode": "OAUTH2",
+        "composioManaged": false,
+        "managedScopes": [],
+        "allScopes": [
+          "activity-log.read",
+          "app-users.read",
+          "break-policies.read",
+          "break-types.read",
+          "business-partner-groups.read",
+          "business-partner-groups.read-write",
+          "business-partners.read",
+          "business-partners.read-write",
+          "business-structure-paths.read",
+          "business-structure-paths.read-write",
+          "candidate-applications.read",
+          "candidates.read",
+          "companies.read",
+          "company-legal-entities.read",
+          "company-legal-entity-workers.read",
+          "compensation-bands-details.read",
+          "compensations.read",
+          "custom-fields.read",
+          "custom-object-records.read",
+          "custom-object-records.read-write",
+          "custom-object.read-write.owner",
+          "custom-objects.read",
+          "custom-objects.read-write",
+          "custom-objects.read-write.owner",
+          "custom-settings.read",
+          "custom-settings.read-write",
+          "departments.read",
+          "departments.read-write",
+          "device-orders.read",
+          "devices.read",
+          "draft-hires.read-write",
+          "draft-transitions.read",
+          "draft-transitions.read-write",
+          "employee-documents.read-write",
+          "employment-types.read",
+          "entitlements.read",
+          "files.read",
+          "files.read-write",
+          "files:upload-url.write",
+          "function-executions.read",
+          "function-executions.read-write",
+          "function-executions.read-write.owner",
+          "function-executions.write",
+          "functions.read",
+          "functions.read-write",
+          "headcount-positions.read",
+          "headcount-priorities.read",
+          "hire-requirements.read",
+          "hires.read-write",
+          "job-assignments.read",
+          "job-assignments.read-write",
+          "job-codes.read",
+          "job-codes.read-write",
+          "job-dimensions.read",
+          "job-dimensions.read-write",
+          "job-functions.read",
+          "job-pay-rate-exceptions.read",
+          "job-requisitions-write.read-write",
+          "job-requisitions.read",
+          "kiosk-badges.read",
+          "kiosk-badges.read-write",
+          "leave-accruals.read",
+          "leave-accruals.read-write",
+          "leave-balances.read",
+          "leave-requests.read",
+          "leave-requests.read-write",
+          "leave-types.read",
+          "legal-entities.read",
+          "levels.read",
+          "levels.read-write",
+          "location-factors.read",
+          "metadata.read",
+          "metadata.read-write",
+          "platform-capabilities.read",
+          "scheduled-job-assignments.read",
+          "scheduled-job-assignments.read-write",
+          "schedules.read",
+          "schedules.read-write",
+          "shift-inputs.read",
+          "shift-inputs.read-write",
+          "shiftassignments.read",
+          "shiftassignments.read-write",
+          "sites.read",
+          "sites.read-write",
+          "software-deployments.read",
+          "software-deployments.read-write",
+          "sso-me.read",
+          "supergroups.read",
+          "supergroups.read-write",
+          "teams.read",
+          "teams.read-write",
+          "time-cards.read",
+          "time-entries.read",
+          "time-entries.read-write",
+          "titles.read",
+          "titles.read-write",
+          "tracks.read",
+          "tracks.read-write",
+          "unassignedshifts.read",
+          "unassignedshifts.read-write",
+          "users.read",
+          "variable-compensation-payout-labels.read",
+          "variable-compensation-payout-labels.read-write",
+          "variable-compensation-payout-types.read",
+          "variable-compensation-payout-types.read-write",
+          "variable-compensation-payouts.read",
+          "variable-compensation-payouts.read-write",
+          "work-locations.read",
+          "work-locations.read-write",
+          "worker-change-fields.read",
+          "worker-changes.read",
+          "worker-time-splits.read",
+          "worker-time-splits.read-write",
+          "workers.read",
+          "workflow-executions.read",
+          "workflow-executions.read-write",
+          "workflows.read",
+          "workflows.read-write"
+        ],
+        "creationFields": [
+          {
+            "name": "client_id",
+            "displayName": "Client id",
+            "description": "Client id of the app",
+            "required": true
+          },
+          {
+            "name": "client_secret",
+            "displayName": "Client secret",
+            "description": "Client secret of the app",
+            "required": true
+          },
+          {
+            "name": "subdomain",
+            "displayName": "Rippling App Name",
+            "description": "The app-name slug from your Rippling App Shop listing URL, for example my-app in https://app.rippling.com/app-shop/app/my-app/",
+            "required": true
+          },
+          {
+            "name": "oauth_redirect_uri",
+            "displayName": "Redirect URI",
+            "description": "Add this Redirect URL to your app's OAuth allow list.",
+            "default": "https://backend.composio.dev/api/v1/auth-apps/add",
+            "required": false
+          },
+          {
+            "name": "scopes",
+            "displayName": "Scopes",
+            "description": "Scopes to request from the user, comma separated",
+            "default": "companies.read",
+            "required": false
+          }
+        ],
+        "connectionFields": [],
+        "authorizationUrl": "https://app.rippling.com/apps/PLATFORM/{{subdomain}}/authorize",
+        "tokenUrl": "https://api.rippling.com/api/o/token"
+      },
+      {
+        "name": "rippling_api-key",
+        "mode": "API_KEY",
+        "composioManaged": false,
+        "managedScopes": [],
+        "allScopes": [],
+        "creationFields": [],
+        "connectionFields": [
+          {
+            "name": "generic_api_key",
+            "displayName": "API Key",
+            "description": "Your Rippling API key for authentication",
+            "required": true
+          }
+        ]
+      }
+    ]
+  },
+  "probes": [
+    {
+      "url": "https://developer.rippling.com/",
+      "purpose": "Developer portal entry point",
+      "status": 200,
+      "finalUrl": "https://developer.rippling.com/",
+      "title": "Rippling Developer",
+      "loginWall": false,
+      "at": "2026-12-06T00:59:34.578Z",
+      "observation": "HTTP 200; page says: \"Errors and Troubleshooting Diagnose and resolve common API errors in your integrations\""
+    },
+    {
+      "url": "https://app.rippling.com/apps/PLATFORM/dummy-app/authorize?client_id=dummy&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add&response_type=code&scope=companies.read",
+      "purpose": "OAuth authorize URL with dummy app slug/client_id",
+      "status": 200,
+      "finalUrl": "https://app.rippling.com/apps/PLATFORM/dummy-app/authorize?client_id=dummy&redirect_uri=https://backend.composio.dev/api/v1/auth-apps/add&response_type=code&scope=companies.read",
+      "title": "Rippling",
+      "loginWall": false,
+      "at": "2026-12-06T00:59:34.582Z",
+      "observation": "HTTP 200"
+    },
+    {
+      "url": "https://app.rippling.com/developer",
+      "purpose": "Rippling developer portal / app creation inside Rippling account",
+      "status": 200,
+      "finalUrl": "https://app.rippling.com/developer",
+      "title": "Rippling",
+      "loginWall": false,
+      "at": "2026-12-06T01:00:20.088Z",
+      "observation": "HTTP 200"
+    },
+    {
+      "url": "https://rippling-public.atlassian.net/servicedesk/customer/portal/3",
+      "purpose": "App Shop listing application form (step 1 of partner process)",
+      "status": 200,
+      "finalUrl": "https://rippling-public.atlassian.net/servicedesk/customer/portal/3",
+      "title": "Jira Service Management",
+      "loginWall": false,
+      "at": "2026-12-06T01:00:20.083Z",
+      "observation": "HTTP 200"
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://developer.rippling.com/documentation/rippling-platform/developer-program/partner-playbook",
+      "title": "Existing integration partner playbook"
+    },
+    {
+      "url": "https://docs.alterauth.com/reference/oauth-providers/rippling/",
+      "title": "Rippling"
+    },
+    {
+      "url": "https://developer.rippling.com/",
+      "title": "Rippling Developer"
+    },
+    {
+      "url": "https://prismatic.io/docs/components/rippling/",
+      "title": "Rippling Connector"
+    },
+    {
+      "url": "https://developer.rippling.com/llms.txt",
+      "title": "Rippling Developer Documentation"
+    },
+    {
+      "url": "https://docs.lansweeper.com/docs/rippling-connector",
+      "title": "Rippling Connector"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/developer-portal",
+      "title": "Overview"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rippling-platform/build-with-ai",
+      "title": "Build on Rippling with AI tools"
+    },
+    {
+      "url": "https://www.stitchflow.com/user-management/rippling/api",
+      "title": "Rippling User Management API Guide"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rippling-platform/developer-program/build",
+      "title": "Build for the Developer Program"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+      "title": "Integration checklist"
+    },
+    {
+      "url": "https://help.merge.dev/en/articles/9265388-rippling-how-do-i-set-up-my-integration",
+      "title": "Rippling - How do I set up my integration?"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/developer-portal/updating/updatepublished",
+      "title": "Published app listings"
+    },
+    {
+      "url": "https://rippling-public.atlassian.net/servicedesk/customer/portal/3/create/10014",
+      "title": "New App Listing - Rippling App Shop Requests - Jira Service Management"
+    },
+    {
+      "url": "https://rippling-public.atlassian.net/servicedesk/customer/portal/3/group/5/create/10014",
+      "title": "Jira Service Management - Atlassian"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/developer-portal/v2-guides/openid",
+      "title": "OpenID Connect SSO"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/developer-portal/v2-guides/installation",
+      "title": "Installation (OAuth)"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/developer-portal/creating-publishing/install",
+      "title": "Install an App Listing"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rest-api/essentials/versioning",
+      "title": "API versioning and upgrades"
+    },
+    {
+      "url": "https://bindbee.dev/feeds/blog/rippling-integrate-hr-systems",
+      "title": "Rippling Integration with Existing HR Systems"
+    },
+    {
+      "url": "https://integrations.sh/rippling.com/",
+      "title": "rippling.com \u2014 integrations"
+    },
+    {
+      "url": "https://kansei-link.com/services/rippling/",
+      "title": "Rippling Integration Guide \u2014 Auth Setup, Rate Limits & AEO Score"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rest-api/essentials/api-limits",
+      "title": "API usage and rate limits"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rest-api",
+      "title": "Rippling REST API"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rippling-platform/rippling-mcp/overview",
+      "title": "Overview of the Rippling MCP"
+    },
+    {
+      "url": "https://saastr.ai/apireport/rippling",
+      "title": "Rippling API Grade: B+ (75/100) for AI Agent Readiness"
+    },
+    {
+      "url": "https://scraperly.com/scrape/rippling",
+      "title": "Rippling Data Access: Introductory Tutorial"
+    },
+    {
+      "url": "https://bollardai.com/resources/rippling",
+      "title": "Rippling API for AI Agents: Methods, Permissions & Safe Access"
+    },
+    {
+      "url": "https://clonepartner.com/blog/deel-vs-rippling-2026-a-ctos-architecture-migration-guide",
+      "title": "Deel vs Rippling (2026): A CTO's Architecture & Migration Guide"
+    },
+    {
+      "url": "https://clonepartner.com/blog/rippling-vs-workday-2026-the-ctos-technical-architecture-guide",
+      "title": "Rippling vs Workday (2026): The CTO's Technical Architecture Guide"
+    },
+    {
+      "url": "https://help.merge.dev/articles/9265388-rippling-how-do-i-set-up-my-integration",
+      "title": "Rippling - How do I set up my integration?"
+    },
+    {
+      "url": "https://skima.ai/blog/product-deep-dives/rippling-review",
+      "title": "Rippling Review 2027: Features, AI, Pricing, Pros & Cons"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rippling-platform/developer-program/get-started",
+      "title": "Get started with the Developer Program"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rippling-platform/developer-program/apply",
+      "title": "Apply to the Developer Program"
+    },
+    {
+      "url": "https://www.hrstacks.com/product/rippling/",
+      "title": "Rippling Review 2026: EOR, Device Management And 650+ Integrations Reviews (2026): Pricing, Features, Pros & Cons"
+    },
+    {
+      "url": "https://whichpayroll.com/reviews/rippling/integrations",
+      "title": "Rippling Integrations: HRIS, ATS and Accounting Connections Reviewed"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rest-api/essentials/quickstart",
+      "title": "Quickstart: Your first API call"
+    },
+    {
+      "url": "https://developer.rippling.com/documentation/rest-api/guides/sites",
+      "title": "Create and manage sites"
+    },
+    {
+      "url": "https://getknit.dev/blog/rippling-api-directory-ujqclo/",
+      "title": "Rippling API Directory"
+    },
+    {
+      "url": "https://truto.one/blog/connect-rippling-to-ai-agents-orchestrate-worker-and-partner-ops/",
+      "title": "Connect Rippling to AI Agents: Orchestrate Worker & Partner Ops"
+    },
+    {
+      "url": "https://atlas.ripe.net/docs/apis/rest-api-manual/core-concepts/rate-limiting/",
+      "title": "Rate Limiting"
+    },
+    {
+      "url": "https://www.techrepublic.com/article/rippling-review/",
+      "title": "Rippling Review: Features, Pricing, Pros & Cons"
+    },
+    {
+      "url": "https://workflowautomation.net/reviews/rippling",
+      "title": "Rippling Review 2025 - Features, Pricing & Alternatives"
+    },
+    {
+      "url": "https://www.trulycritic.com/software/rippling-hr",
+      "title": "Rippling Review 2026: We Tested HR, Payroll, IT, AI & Finance"
+    }
+  ],
+  "guide": {
+    "app": "Rippling",
+    "composioSlug": "rippling",
+    "oneLineVerdict": "No quick path: Composio has no managed Rippling OAuth app, so you must become an approved Rippling App Shop partner (application, Integration Review, 3 external installs, Launch Review), and Rippling's ban on third-party integration services may apply to Composio, so confirm with Rippling first.",
+    "paths": [
+      {
+        "name": "Your own OAuth app via App Shop partnership, connected through Composio (production)",
+        "whenToUse": "Only path for acting on your users' Rippling companies, if Rippling confirms using Composio is allowed.",
+        "timeToFirstConnection": "Unknown: you can connect only after partner approval and onboarding, and no official timeline exists. After that, connections work in your own test company.",
+        "timeToPublicLaunch": "Unknown. The notes estimate weeks to months, given the reviews, the required feature build and recruiting 3 external installs.",
+        "limits": [
+          {
+            "text": "Composio does not manage this scheme. You must supply client_id, client_secret and subdomain (the app slug).",
+            "evidence": [
+              {
+                "kind": "composio_api",
+                "url": "",
+                "note": "rippling_oauth2 composioManaged: false; required fields client_id, client_secret, subdomain"
+              }
+            ]
+          },
+          {
+            "text": "During development you can install only into your own test company.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developer.rippling.com/documentation/developer-portal",
+                "note": "the only way to install your app listing in Rippling during development"
+              }
+            ]
+          },
+          {
+            "text": "Customers need the Identity & Access Management package.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+                "note": "Rippling customers by default must have the Rippling Identity & Access Management package in order to use integrations built against Rippling's API."
+              }
+            ]
+          },
+          {
+            "text": "Rate limit is 600 requests per 10 seconds per token per endpoint path. This is stated for API tokens; the limit for OAuth tokens is unverified.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developer.rippling.com/documentation/rest-api/essentials/api-limits",
+                "note": "600 requests per 10 seconds, counted per token per endpoint path."
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "API key via Composio (internal use only)",
+        "whenToUse": "Only for your own company's Rippling account, never for your customers' companies.",
+        "timeToFirstConnection": "Unknown; depends on generating a key in your own Rippling account.",
+        "timeToPublicLaunch": "Not applicable: this path cannot be used for other organizations.",
+        "limits": [
+          {
+            "text": "Using an API key on behalf of another organization violates Rippling's Terms of Service.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developer.rippling.com/llms.txt",
+                "note": "It is a Terms of Service violation to use an API key on behalf of another organization."
+              }
+            ]
+          },
+          {
+            "text": "Rippling does not support third-party vendors using API keys.",
+            "evidence": [
+              {
+                "kind": "official_docs",
+                "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/requirements",
+                "note": "3rd-party vendors using API keys are not supported."
+              }
+            ]
+          },
+          {
+            "text": "Composio does not manage this scheme; you enter the key yourself.",
+            "evidence": [
+              {
+                "kind": "composio_api",
+                "url": "",
+                "note": "rippling_api-key composioManaged: false; connection field generic_api_key"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "steps": [
+      {
+        "title": "Ask Rippling whether using Composio is allowed",
+        "detail": "Email partner.support@rippling.com. Ask whether your own OAuth app, with tokens stored and API calls made through Composio, counts as a banned third-party integration service under REQ2.",
+        "owner": "developer",
+        "activeEffort": "30 min",
+        "waitTime": "unknown",
+        "dependsOn": [],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/requirements",
+            "note": "Rippling does not support partners integrating through third-party integration services. All integrations must be built directly to Rippling."
+          }
+        ]
+      },
+      {
+        "title": "Apply for an App Shop listing",
+        "detail": "Submit the public Jira service desk form. It asks for a target launch date.",
+        "owner": "developer",
+        "activeEffort": "30 min",
+        "waitTime": "unknown",
+        "dependsOn": [
+          0
+        ],
+        "evidence": [
+          {
+            "kind": "probed",
+            "url": "https://rippling-public.atlassian.net/servicedesk/customer/portal/3",
+            "note": "HTTP 200, public"
+          },
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "Apply for listing in the App Shop."
+          }
+        ]
+      },
+      {
+        "title": "Wait for approval, then register from the onboarding email",
+        "detail": "Rippling reviews the application. If you are approved, register using the onboarding email.",
+        "owner": "provider",
+        "activeEffort": "15 min",
+        "waitTime": "unknown (no official SLA)",
+        "dependsOn": [
+          1
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "If approved, look out for your onboarding email and register."
+          }
+        ]
+      },
+      {
+        "title": "Build the required App Shop features",
+        "detail": "Required features include SSO, user management, an install flow that starts in Rippling's App Shop and ends back in Rippling, automatic token refresh, a webhook listener, a sync at least every 24 hours, a manual sync button and automatic employee matching.",
+        "owner": "developer",
+        "activeEffort": "days to weeks",
+        "waitTime": "none",
+        "dependsOn": [
+          0
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/requirements",
+            "note": "REQ1\u2013REQ17 apply to App Shop apps by default"
+          }
+        ]
+      },
+      {
+        "title": "Create the sandbox listing and collect credentials",
+        "detail": "Create and deploy the listing in your partner company. Collect the client ID, the client secret and the app slug from app.rippling.com/app-shop/app/<slug>/.",
+        "owner": "developer",
+        "activeEffort": "30 min",
+        "waitTime": "none",
+        "dependsOn": [
+          2
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal",
+            "note": "Test company is the only place to install during development"
+          }
+        ]
+      },
+      {
+        "title": "Configure the Composio auth config",
+        "detail": "In Composio, enter client_id, client_secret and subdomain (the app slug). Add https://backend.composio.dev/api/v1/auth-apps/add to your app's allowed redirect URLs. Choose scopes (the default is companies.read).",
+        "owner": "agent",
+        "activeEffort": "15 min",
+        "waitTime": "none",
+        "dependsOn": [
+          4
+        ],
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "creationFields client_id, client_secret, subdomain; default redirect https://backend.composio.dev/api/v1/auth-apps/add; default scope companies.read"
+          }
+        ]
+      },
+      {
+        "title": "Submit the Integration Review and start beta",
+        "detail": "Complete the Integration Review form and submit the listing for beta testing. Do not share the integration with customers until Rippling approves the beta form.",
+        "owner": "developer",
+        "activeEffort": "hours (form and any recordings)",
+        "waitTime": "unknown",
+        "dependsOn": [
+          3,
+          5
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "Complete the Integration Review form and submit the app listing for beta testing."
+          }
+        ]
+      },
+      {
+        "title": "Get 3 external installs, then submit the Launch Review",
+        "detail": "At least three external companies, besides your test company, must install the production listing before Rippling will approve publishing. Then complete the Launch Review form.",
+        "owner": "developer",
+        "activeEffort": "varies",
+        "waitTime": "weeks or more (depends on recruiting customers)",
+        "dependsOn": [
+          6
+        ],
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "It is required that at least three external companies (apart from the test company) install the production app listing in order to be approved for publishing."
+          }
+        ]
+      }
+    ],
+    "blockers": [
+      {
+        "risk": "Rippling's ban on third-party integration services and non-sanctioned developer tools may cover Composio",
+        "whyItMatters": "If it applies, Rippling could reject an integration built through Composio.",
+        "mitigation": "Get written confirmation from partner.support@rippling.com before you build.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/requirements",
+            "note": "The use of non-sanctioned developer tools (apart from approved Rippling partners Merge and Finch) is prohibited."
+          }
+        ]
+      },
+      {
+        "risk": "Partner acceptance is gated",
+        "whyItMatters": "You get no OAuth credentials without approval.",
+        "mitigation": "Apply early, in parallel with asking Rippling about the policy.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "If approved, look out for your onboarding email and register."
+          }
+        ]
+      },
+      {
+        "risk": "Publishing requires 3 external installs",
+        "whyItMatters": "You cannot launch publicly until outside companies have installed the app.",
+        "mitigation": "Line up design-partner customers who have the IAM package.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "at least three external companies ... install the production app listing"
+          }
+        ]
+      },
+      {
+        "risk": "Heavy feature requirements",
+        "whyItMatters": "SSO, webhooks, syncs and employee matching take significant engineering and may not fit Composio's generic connection flow.",
+        "mitigation": "Scope the engineering work early.",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/requirements",
+            "note": "REQ3-REQ17"
+          }
+        ]
+      }
+    ],
+    "requirements": [
+      {
+        "text": "Approved Rippling App Shop partner status",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "Apply for listing in the App Shop."
+          }
+        ]
+      },
+      {
+        "text": "Your own OAuth client ID, client secret and app slug",
+        "evidence": [
+          {
+            "kind": "composio_api",
+            "url": "",
+            "note": "client_id, client_secret, subdomain required"
+          }
+        ]
+      },
+      {
+        "text": "Customers have the Rippling IAM package",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "must have the Rippling Identity & Access Management package"
+          }
+        ]
+      },
+      {
+        "text": "Three external companies that install the app",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/process",
+            "note": "at least three external companies"
+          }
+        ]
+      },
+      {
+        "text": "Required App Shop product features (REQ3-REQ17)",
+        "evidence": [
+          {
+            "kind": "official_docs",
+            "url": "https://developer.rippling.com/documentation/developer-portal/getting-started/requirements",
+            "note": "REQ1\u2013REQ17"
+          }
+        ]
+      }
+    ],
+    "canDoInParallel": [
+      "Email partner support about the Composio question while you submit the App Shop application",
+      "Build SSO, webhooks and sync features while you wait for approval",
+      "Recruit 3 design-partner customers during the build"
+    ],
+    "agentVsHuman": {
+      "agentCan": [
+        "Draft the email to partner support",
+        "Pre-fill the application form",
+        "Configure the Composio auth config fields",
+        "Read the docs and map the REQ items to engineering tasks"
+      ],
+      "youMust": [
+        "Submit the application and register as a partner",
+        "Make the policy decision once Rippling replies",
+        "Complete the Integration Review and Launch Review forms",
+        "Recruit the 3 external customers",
+        "Log into Rippling to create the listing and credentials"
+      ]
+    },
+    "uncertain": [
+      "Whether Composio counts as a banned third-party integration service",
+      "Approval and review timelines; nothing official was found",
+      "Whether the Developer Program closed beta affects classic OAuth listings",
+      "Whether OAuth tokens get the same 600 requests per 10 seconds limit",
+      "Whether app.rippling.com/developer needs a login; the probe was inconclusive because the page renders in the browser",
+      "Whether the authorize endpoint checks credentials; the fake-slug probe returned HTTP 200 and was inconclusive",
+      "Merge's help center (not official) says Rippling reviews screen recordings, allows one listing per partner and that Merge pre-vets apps; none of this is confirmed in Rippling's docs",
+      "Whether partner API use stays free; the docs say free only 'as of now'"
+    ],
+    "nextAction": "Email partner.support@rippling.com to ask whether an OAuth app routed through Composio is allowed under REQ2, and submit the App Shop application form at the same time."
+  }
+}

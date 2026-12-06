@@ -14,7 +14,11 @@ export type AgentEvent =
   | { type: "composio"; facts: ComposioFacts | null }
   | { type: "search"; query: string }
   | { type: "fetch"; url: string }
+  | { type: "results"; count: number; items: { url: string; title: string }[] }
+  | { type: "read"; url: string; title: string }
+  | { type: "probing"; url: string; purpose: string }
   | { type: "probe"; result: ProbeResult }
+  | { type: "note"; text: string }
   | { type: "done"; guide: StoredGuide }
   | { type: "error"; message: string };
 
@@ -88,18 +92,32 @@ export async function generateGuide(query: string, emit: (e: AgentEvent) => void
   const sources = new Map<string, string>();
   let notes = "";
   for await (const stream of runner) {
-    const message = await stream.finalMessage();
-    for (const b of message.content) {
+    // Emit each block as soon as it completes, so the UI shows the agent working in real time.
+    stream.on("contentBlock", (b) => {
       if (b.type === "server_tool_use") {
         const input = b.input as { query?: string; url?: string };
         if (b.name === "web_search" && input.query) emit({ type: "search", query: input.query });
         if (b.name === "web_fetch" && input.url) emit({ type: "fetch", url: input.url });
       }
       if (b.type === "web_search_tool_result" && Array.isArray(b.content)) {
-        for (const r of b.content) if (r.type === "web_search_result") sources.set(r.url, r.title);
+        const hits = b.content.filter((r) => r.type === "web_search_result");
+        for (const r of hits) sources.set(r.url, r.title);
+        emit({ type: "results", items: hits.slice(0, 4).map((r) => ({ url: r.url, title: r.title })), count: hits.length });
       }
-      if (b.type === "text") notes += b.text + "\n";
-    }
+      if (b.type === "web_fetch_tool_result") {
+        const c = b.content as { type: string; url?: string; content?: { title?: string } };
+        if (c.type === "web_fetch_result") emit({ type: "read", url: c.url ?? "", title: c.content?.title ?? "" });
+      }
+      if (b.type === "tool_use" && b.name === "probe_url") {
+        const input = b.input as { url?: string; purpose?: string };
+        emit({ type: "probing", url: input.url ?? "", purpose: input.purpose ?? "" });
+      }
+      if (b.type === "text" && b.text.trim()) {
+        notes += b.text + "\n";
+        emit({ type: "note", text: b.text.trim().slice(0, 400) });
+      }
+    });
+    const message = await stream.finalMessage();
     if (message.stop_reason === "refusal") throw new Error("Model declined this request");
   }
 

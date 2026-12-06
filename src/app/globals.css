@@ -1,26 +1,80 @@
 @import "tailwindcss";
 
+/* Palette from the reference: near-black, mint neon, glassy cards. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #050706;
+  --bg-2: #0a0d0c;
+  --card: #0d1110;
+  --card-2: #121816;
+  --line: #1b2320;
+  --line-2: #26302c;
+  --text: #f2f5f4;
+  --muted: #8a9691;
+  --dim: #5c6762;
+  --mint: #1fe5a0;
+  --mint-2: #13b97f;
+  --mint-ink: #04140d;
+  --amber: #f5b84a;
+  --rose: #ff6b7a;
+  --sky: #5cc8ff;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-card: var(--card);
+  --color-card-2: var(--card-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-dim: var(--dim);
+  --color-mint: var(--mint);
+  --color-mint-2: var(--mint-2);
+  --color-mint-ink: var(--mint-ink);
+  --color-amber: var(--amber);
+  --color-rose: var(--rose);
+  --color-sky: var(--sky);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html { color-scheme: dark; }
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-geist-sans), system-ui, sans-serif;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Hero glow, like the green light leak in the reference. */
+.glow {
+  background:
+    radial-gradient(60% 55% at 70% 0%, rgba(31, 229, 160, 0.28), transparent 70%),
+    radial-gradient(40% 40% at 15% 10%, rgba(31, 229, 160, 0.08), transparent 70%);
+}
+/* Faint dotted matrix behind sections. */
+.dots {
+  background-image: radial-gradient(rgba(31, 229, 160, 0.12) 1px, transparent 1px);
+  background-size: 18px 18px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+.glass {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.035), rgba(255, 255, 255, 0.01));
+  border: 1px solid var(--line);
+  backdrop-filter: blur(8px);
+}
+.mint-ring { box-shadow: 0 0 0 1px rgba(31, 229, 160, 0.35), 0 0 28px -6px rgba(31, 229, 160, 0.45); }
+
+@keyframes pulse-dot { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.35; transform: scale(0.8); } }
+.live-dot { animation: pulse-dot 1.2s ease-in-out infinite; }
+@keyframes slide-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.slide-in { animation: slide-in 0.35s ease-out both; }
+@keyframes scan { from { transform: translateX(-100%); } to { transform: translateX(100%); } }
+.scan::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, transparent, rgba(31, 229, 160, 0.18), transparent);
+  animation: scan 1.6s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .live-dot, .slide-in, .scan::after { animation: none; }
 }
