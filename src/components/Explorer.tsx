@@ -15,7 +15,7 @@ export default function Explorer({ toolkits, guides }: { toolkits: ToolkitSummar
     });
   }, [q, filter, toolkits]);
 
-  const tabs = [["all", "All"], ["managed", "Composio-managed"], ["byo", "Bring your own"]] as const;
+  const tabs = [["all", "All"], ["managed", "Composio-managed"], ["byo", "Own OAuth app"]] as const;
 
   return (
     <div className="glass rounded-2xl p-4">
@@ -46,11 +46,13 @@ export default function Explorer({ toolkits, guides }: { toolkits: ToolkitSummar
                   <td className="hidden p-3 font-mono text-[11px] text-dim sm:table-cell">{t.authSchemes.join(", ")}</td>
                   <td className="p-3">
                     <span className={`rounded-full px-2.5 py-1 text-xs ${managed ? "bg-mint/10 text-mint" : "bg-amber/10 text-amber"}`}>
-                      {managed ? "Composio-managed" : "Bring your own"}
+                      {managed ? "Composio-managed" : "Own OAuth app needed"}
                     </span>
                   </td>
                   <td className="p-3 text-right">
-                    {guides[t.slug] && <a href={`/guide/${guides[t.slug]}`} className="text-mint hover:underline">Guide →</a>}
+                    {guides[t.slug]
+                      ? <a href={`/guide/${guides[t.slug]}`} className="text-mint hover:underline">Researched guide →</a>
+                      : <a href={`/guide/${t.slug}`} className="text-muted hover:text-mint hover:underline">Catalogue guide →</a>}
                   </td>
                 </tr>
               );

@@ -176,7 +176,7 @@
     },
     {
       "url": "https://workos.com/blog/google-sso-token-api-access",
-      "title": "Your users signed in with Google. That doesn't mean you can call their Google Calendar. — WorkOS"
+      "title": "Your users signed in with Google. That doesn't mean you can call their Google Calendar. \u2014 WorkOS"
     },
     {
       "url": "https://developer.nylas.com/docs/cookbook/use-cases/build/oauth-scopes-email-calendar/",
@@ -188,15 +188,15 @@
     },
     {
       "url": "https://www.agenticfabriq.com/blog/google-oauth-verification-casa",
-      "title": "Google OAuth Verification and CASA for AI Apps — Agentic Fabriq"
+      "title": "Google OAuth Verification and CASA for AI Apps \u2014 Agentic Fabriq"
     },
     {
       "url": "https://www.tutorialpedia.org/blog/where-is-the-list-of-which-google-oauth2-scopes-are-considered-sensitive/",
-      "title": "Google OAuth2 Sensitive Scopes: Where to Find the Official List to Avoid Review Hassles — tutorialpedia.org"
+      "title": "Google OAuth2 Sensitive Scopes: Where to Find the Official List to Avoid Review Hassles \u2014 tutorialpedia.org"
     },
     {
       "url": "https://grokipedia.com/page/Google_Calendar_API_Authentication",
-      "title": "Google Calendar API Authentication — Grokipedia"
+      "title": "Google Calendar API Authentication \u2014 Grokipedia"
     },
     {
       "url": "https://en.wikipedia.org/wiki/Classified_information",
@@ -204,7 +204,7 @@
     },
     {
       "url": "https://github.com/raulinns/Horus/issues/19",
-      "title": "[Calendar] Google Calendar API: sync model and limits · Issue #19 · raulinns/Horus · GitHub"
+      "title": "[Calendar] Google Calendar API: sync model and limits \u00b7 Issue #19 \u00b7 raulinns/Horus \u00b7 GitHub"
     },
     {
       "url": "https://discuss.google.dev/t/the-google-calendar-oauth-consent-screen-does-not-present-the-sensitive-scopes/147871",
@@ -212,7 +212,7 @@
     },
     {
       "url": "https://developers.google.com/identity/protocols/oauth2/production-readiness/sensitive-scope-verification",
-      "title": "Sensitive scope verification  |  App verification to use Google Authorization APIs  |  Google for Developers"
+      "title": "Sensitive scope verification \u00a0|\u00a0 App verification to use Google Authorization APIs \u00a0|\u00a0 Google for Developers"
     },
     {
       "url": "https://unified.to/blog/how_to_integrate_with_google_calendar_api_a_step_by_step_guide_for_developers",
@@ -224,7 +224,7 @@
     },
     {
       "url": "https://docs.cloud.google.com/service-usage/docs/reference/rest/Shared.Types/Authentication",
-      "title": "Authentication  |  Service Usage  |  Google Cloud Documentation"
+      "title": "Authentication \u00a0|\u00a0 Service Usage \u00a0|\u00a0 Google Cloud Documentation"
     },
     {
       "url": "https://www.positioniseverything.net/how-to-use-google-calendar-api-with-oauth-2-0-authentication/",
@@ -232,11 +232,11 @@
     },
     {
       "url": "https://developers.google.com/workspace/calendar/api/auth",
-      "title": "Choose Google Calendar API scopes  |  Google for Developers"
+      "title": "Choose Google Calendar API scopes \u00a0|\u00a0 Google for Developers"
     },
     {
       "url": "https://developers.google.com/workspace/calendar/api/guides/create-events",
-      "title": "Create events  |  Google Calendar  |  Google for Developers"
+      "title": "Create events \u00a0|\u00a0 Google Calendar \u00a0|\u00a0 Google for Developers"
     },
     {
       "url": "https://www.rapidevelopers.com/api-automations/how-to-automate-google-calendar-scheduling-using-the-api",
@@ -268,7 +268,7 @@
     },
     {
       "url": "https://nango.dev/blog/google-oauth-invalid-grant-token-has-been-expired-or-revoked/",
-      "title": "Google OAuth invalid grant: Token has been expired or revoked — What it means & how to fix it"
+      "title": "Google OAuth invalid grant: Token has been expired or revoked \u2014 What it means & how to fix it"
     },
     {
       "url": "https://www.unipile.com/google-oauth-consent-screen/",
@@ -280,11 +280,11 @@
     },
     {
       "url": "https://tech.queenofsandiego.com/posts/2026-05-06-2124.html",
-      "title": "Fixing OAuth Token Expiration in Google Cloud: Moving from Testing Mode to Production — Queen of San Diego — Tech Blog"
+      "title": "Fixing OAuth Token Expiration in Google Cloud: Moving from Testing Mode to Production \u2014 Queen of San Diego \u2014 Tech Blog"
     },
     {
       "url": "https://wpnews.pro/news/google-s-oauth-testing-mode-expires-refresh-tokens-in-7-days-publish-the-consent",
-      "title": "Google's OAuth 'Testing' mode expires refresh tokens in 7 days. Publish the consent screen before you schedule anything. — wpnews"
+      "title": "Google's OAuth 'Testing' mode expires refresh tokens in 7 days. Publish the consent screen before you schedule anything. \u2014 wpnews"
     },
     {
       "url": "https://developers.google.com/health/setup",
@@ -300,7 +300,7 @@
     },
     {
       "url": "https://support.google.com/a/answer/7281227?hl=en",
-      "title": "Control which apps access Google Workspace data  |  Apps & integrations  |  Google Workspace Help"
+      "title": "Control which apps access Google Workspace data \u00a0|\u00a0 Apps & integrations \u00a0|\u00a0 Google Workspace Help"
     },
     {
       "url": "https://nhimg.org/google-casa-assessment-guide",
@@ -320,7 +320,7 @@
     },
     {
       "url": "https://developers.google.com/google-apps/calendar/pricing",
-      "title": "Usage limits  |  Google Calendar  |  Google for Developers"
+      "title": "Usage limits \u00a0|\u00a0 Google Calendar \u00a0|\u00a0 Google for Developers"
     },
     {
       "url": "https://cli.nylas.com/guides/google-calendar-api-quotas",
@@ -328,7 +328,7 @@
     },
     {
       "url": "https://developers.google.com/workspace/calendar/api/guides/quotas",
-      "title": "Calendar API and MCP server quotas  |  Google Calendar  |  Google for Developers"
+      "title": "Calendar API and MCP server quotas \u00a0|\u00a0 Google Calendar \u00a0|\u00a0 Google for Developers"
     },
     {
       "url": "https://www.unipile.com/guide-to-google-calendar-api-integration/",
@@ -336,7 +336,7 @@
     },
     {
       "url": "https://developers.google.com/workspace/calendar/release-notes",
-      "title": "Google Calendar API release notes  |  Google for Developers"
+      "title": "Google Calendar API release notes \u00a0|\u00a0 Google for Developers"
     },
     {
       "url": "https://getknit.dev/blog/how-to-build-a-google-calendar-api-integration/",
@@ -358,7 +358,7 @@
   "guide": {
     "app": "Google Calendar",
     "composioSlug": "googlecalendar",
-    "oneLineVerdict": "Works today with Composio managed OAuth (scopes calendar and calendar.events). Your own OAuth app can be created now and used in Testing mode with up to 100 test users whose authorizations expire after 7 days. A public launch needs Google's sensitive-scope verification, and the review time is unknown.",
+    "oneLineVerdict": "Works today with Composio managed OAuth (scopes calendar and calendar.events). Your own OAuth app can be created now and used in Testing mode with up to 100 test users whose authorizations expire after 7 days. Google verification may be required for a public launch, depending on the exact scopes you request and how you distribute the app: confirm the scope classification in the Google Cloud console before treating verification as a launch blocker.",
     "paths": [
       {
         "name": "Composio managed OAuth (prototype)",
@@ -382,7 +382,7 @@
         "name": "Your own OAuth app in Testing mode",
         "whenToUse": "Use your own branding and scope choices before verification.",
         "timeToFirstConnection": "About 1 hour of hands-on setup (estimate from the notes)",
-        "timeToPublicLaunch": "Not possible without verification",
+        "timeToPublicLaunch": "Not possible in Testing mode; move to production (verification may apply)",
         "limits": [
           {
             "text": "Up to 100 test users.",
@@ -410,10 +410,10 @@
         "name": "Your own OAuth app, verified (production)",
         "whenToUse": "Public launch to any Google account.",
         "timeToFirstConnection": "Same as Testing mode",
-        "timeToPublicLaunch": "Your preparation time plus Google review time (unknown)",
+        "timeToPublicLaunch": "Depends on scope classification: if your scopes are sensitive, your preparation time plus Google review time (unknown)",
         "limits": [
           {
-            "text": "Sensitive scopes require Google review, a detailed justification and a demo video.",
+            "text": "If the scopes you request are classified sensitive (not confirmed for Calendar here), Google review is required, with a justification and a demo video.",
             "evidence": [
               {
                 "kind": "official_docs",
@@ -548,7 +548,7 @@
       {
         "title": "Register client_id and client_secret in Composio",
         "detail": "Enter the client_id, client_secret and scopes (default: calendar and calendar.events) in a Composio auth config.",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "5 min",
         "waitTime": "none",
         "dependsOn": [
@@ -568,7 +568,7 @@
         ]
       },
       {
-        "title": "Prepare verification materials",
+        "title": "Confirm scope classification, then prepare verification materials if needed",
         "detail": "Verify your domain, publish a privacy policy, follow branding rules, write a justification for each scope and record a demo video.",
         "owner": "developer",
         "activeEffort": "Several hours to days (not measured)",
@@ -585,7 +585,7 @@
         ]
       },
       {
-        "title": "Submit for verification and wait for Google",
+        "title": "If verification applies: submit and wait for Google",
         "detail": "Submit for sensitive-scope review. You can keep testing while you wait.",
         "owner": "provider",
         "activeEffort": "30 min",

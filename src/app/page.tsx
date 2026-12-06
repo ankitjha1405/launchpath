@@ -40,7 +40,7 @@ export default async function Home() {
 
       <main className="relative mx-auto max-w-6xl px-4">
         <section className="pb-14 pt-10 sm:pt-16">
-          <Badge>Live Composio data · {toolkits.length || "600+"} OAuth apps</Badge>
+          <Badge>Live Composio data · {toolkits.length || "600+"} OAuth-capable toolkits</Badge>
           <h1 className="mt-5 max-w-3xl text-4xl font-semibold leading-[1.08] tracking-tight sm:text-6xl">
             Know what it takes to ship an OAuth integration <span className="text-mint">before you build it</span>
           </h1>
@@ -54,9 +54,9 @@ export default async function Home() {
 
         {toolkits.length > 0 && (
           <section className="grid gap-4 border-y border-line py-10 sm:grid-cols-3">
-            <Fact n={toolkits.length} label="OAuth toolkits in Composio's catalogue" />
+            <Fact n={toolkits.length} label="OAuth-capable Composio toolkits (filtered by auth scheme)" />
             <Fact n={toolkits.length - byo} label="have a Composio-managed OAuth app (start in minutes)" />
-            <Fact n={byo} label="need your own OAuth app, often with provider review" accent />
+            <Fact n={byo} label="have no managed OAuth app: you create your own" accent />
           </section>
         )}
 
@@ -65,6 +65,7 @@ export default async function Home() {
             <Badge>Guide library</Badge>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Different apps, different kinds of hard</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted">Every claim is labelled with its source. Anything we couldn&apos;t verify is listed, not hidden.</p>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-dim">These {library.length} are researched in depth. Every one of the {toolkits.length || "600+"} toolkits in the explorer below also has a catalogue guide (Composio facts, fields, first steps, approval marked unknown).</p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {library.map((g) => {
@@ -74,7 +75,7 @@ export default async function Home() {
                   <div className="flex items-center justify-between">
                     <span className="text-lg font-semibold">{g.guide.app}</span>
                     <span className={`rounded-full px-2.5 py-1 text-xs ${managed ? "bg-mint/10 text-mint" : "bg-amber/10 text-amber"}`}>
-                      {managed ? "Composio-managed" : "Bring your own app"}
+                      {managed ? "Composio-managed" : "Own OAuth app needed"}
                     </span>
                   </div>
                   <p className="mt-3 text-sm leading-relaxed text-muted">{g.guide.oneLineVerdict}</p>
@@ -91,7 +92,7 @@ export default async function Home() {
         <section id="explorer" className="pb-24">
           <div className="text-center">
             <Badge>Integration explorer</Badge>
-            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Every OAuth app, at a glance</h2>
+            <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Every OAuth-capable toolkit, each with a guide</h2>
           </div>
           <div className="mt-10">
             {toolkits.length ? <Explorer toolkits={toolkits} guides={guides} /> : <p className="text-center text-muted">Composio catalogue unavailable right now.</p>}

@@ -112,7 +112,7 @@
     },
     {
       "url": "https://community.docusign.com/go-live-70/no-more-20-api-calls-introducing-the-streamlined-integration-go-live-experience-in-apps-keys-25623",
-      "title": "No More 20 API Calls: Introducing the Streamlined Integration Go-Live Experience in Apps & Keys 🚀"
+      "title": "No More 20 API Calls: Introducing the Streamlined Integration Go-Live Experience in Apps & Keys \ud83d\ude80"
     },
     {
       "url": "https://community.docusign.com/configuration-11/question-regarding-go-live-2732",
@@ -196,7 +196,7 @@
     },
     {
       "url": "https://community.docusign.com/developer-tools-175/no-more-20-api-calls-introducing-the-streamlined-integration-go-live-experience-in-apps-keys-25623",
-      "title": "No More 20 API Calls: Introducing the Streamlined Integration Go-Live Experience in Apps & Keys 🚀"
+      "title": "No More 20 API Calls: Introducing the Streamlined Integration Go-Live Experience in Apps & Keys \ud83d\ude80"
     },
     {
       "url": "https://developers.docusign.com/docs/click-api/click101/rules-and-limits",
@@ -421,7 +421,7 @@
       {
         "title": "Create Composio auth config pointing at developer environment",
         "detail": "Enter client_id/client_secret, set Authorization URL to https://account-d.docusign.com, and consider scopes 'signature' only for authorization-code flow.",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "10 min",
         "waitTime": "none",
         "dependsOn": [
@@ -443,7 +443,7 @@
       {
         "title": "Test connection and make clean API calls in developer environment",
         "detail": "Connect a developer account through Composio and exercise the API; making 20+ consecutive successful calls is a precaution (unconfirmed requirement).",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "30-60 min",
         "waitTime": "none",
         "dependsOn": [

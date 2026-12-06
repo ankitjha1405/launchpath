@@ -214,7 +214,7 @@
     },
     {
       "url": "https://github.com/orgs/community/discussions/162325",
-      "title": "Slack conversations.history only returns 15 messages even with limit: 100 · community · Discussion #162325 · GitHub"
+      "title": "Slack conversations.history only returns 15 messages even with limit: 100 \u00b7 community \u00b7 Discussion #162325 \u00b7 GitHub"
     },
     {
       "url": "https://api.slack.com/apis/rate-limits",
@@ -234,7 +234,7 @@
     },
     {
       "url": "https://api-ceilings.github.io/theceiling/slack.html",
-      "title": "Slack API Rate Limits — Tier 1–4 (1–100+/min) per method per workspace (verified 2026-11-11)"
+      "title": "Slack API Rate Limits \u2014 Tier 1\u20134 (1\u2013100+/min) per method per workspace (verified 2026-11-11)"
     },
     {
       "url": "https://www.conferbot.com/blog/slack-conversations-history-rate-limit",
@@ -302,7 +302,7 @@
     },
     {
       "url": "https://levelup.gitconnected.com/how-i-published-my-own-app-in-the-slack-marketplace-and-what-the-docs-didnt-tell-me-776e365d0426?gi=da66a26bb8b6",
-      "title": "How I Published My Own App in the Slack Marketplace (and What the Docs Didn’t Tell Me)"
+      "title": "How I Published My Own App in the Slack Marketplace (and What the Docs Didn\u2019t Tell Me)"
     },
     {
       "url": "https://api.slack.com/start/distributing/app-review-guide",
@@ -342,7 +342,7 @@
     },
     {
       "url": "https://sekin.in/salesforce-changed-slack-api-terms-to-restrict-bulk-data-access-and-llm-training/",
-      "title": "Slack API terms: What Salesforce’s bulk-data restrictions mean for AI"
+      "title": "Slack API terms: What Salesforce\u2019s bulk-data restrictions mean for AI"
     },
     {
       "url": "https://docs.slack.dev/slack-marketplace/slack-marketplace-app-guidelines-and-requirements/",
@@ -514,7 +514,7 @@
       {
         "title": "Add user scopes and Composio redirect URI",
         "detail": "Add the needed user scopes and add https://backend.composio.dev/api/v1/auth-apps/add to the OAuth redirect allow list.",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "10-15 min",
         "waitTime": "none",
         "dependsOn": [

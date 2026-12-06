@@ -117,7 +117,7 @@
     },
     {
       "url": "https://hyperresearch.ai/guides/x-api",
-      "title": "X API (Twitter API): Pricing, Keys, Limits and MCP · Hyperresearch"
+      "title": "X API (Twitter API): Pricing, Keys, Limits and MCP \u00b7 Hyperresearch"
     },
     {
       "url": "https://www.xpoz.ai/blog/guides/understanding-twitter-api-pricing-tiers-and-alternatives/",
@@ -157,7 +157,7 @@
     },
     {
       "url": "https://twitterapi.io/blog/twitter-api-oauth-2-user-context-setup-guide",
-      "title": "Twitter (X) API OAuth 2.0 Setup — Full Guide"
+      "title": "Twitter (X) API OAuth 2.0 Setup \u2014 Full Guide"
     },
     {
       "url": "https://developer.auth0.com/resources/labs/authentication/authenticate-using-x-twitter",
@@ -277,7 +277,7 @@
     },
     {
       "url": "https://runtimewire.com/article/x-s-new-terms-put-you-on-the-hook-for-its-ai-agents",
-      "title": "X’s new terms put you on the hook for its AI agents"
+      "title": "X\u2019s new terms put you on the hook for its AI agents"
     },
     {
       "url": "https://taupe.site/en/entry/x-api-posting-policy-review/",
@@ -291,12 +291,12 @@
   "guide": {
     "app": "Twitter",
     "composioSlug": "twitter",
-    "oneLineVerdict": "No Composio-managed OAuth app exists for Twitter/X. You have to create your own X Developer app in the console, which takes about 20–40 minutes of hands-on work by estimate, and buy prepaid API credits. The docs that were read mention no app review, but signup wait times and the developer policy are unverified.",
+    "oneLineVerdict": "No Composio-managed OAuth app exists for Twitter/X. You have to create your own X Developer app in the console, which takes about 20\u201340 minutes of hands-on work by estimate, and buy prepaid API credits. The docs that were read mention no app review, but signup wait times and the developer policy are unverified.",
     "paths": [
       {
         "name": "Your own X OAuth 2.0 app via Composio (only path)",
         "whenToUse": "Always. Composio has no managed app for Twitter (composioManaged: false).",
-        "timeToFirstConnection": "Roughly 20–40 minutes hands-on (estimate), plus an unknown developer signup wait",
+        "timeToFirstConnection": "Roughly 20\u201340 minutes hands-on (estimate), plus an unknown developer signup wait",
         "timeToPublicLaunch": "No review queue was found in the official docs; the real gating is credits and policy compliance, which is unverified",
         "limits": [
           {
@@ -376,7 +376,7 @@
       {
         "title": "Create a new app",
         "detail": "Click New App and enter a name, description and use case.",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "5 min",
         "waitTime": "none",
         "dependsOn": [
@@ -393,7 +393,7 @@
       {
         "title": "Enable OAuth 2.0 as a confidential client and add the Composio callback",
         "detail": "Choose Web App or Automated App/Bot, because only these get the Client Secret. Add https://backend.composio.dev/api/v1/auth-apps/add to the callback allowlist. It must match exactly, and the allowlist holds at most 10 URLs.",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "5 min",
         "waitTime": "none",
         "dependsOn": [
@@ -449,7 +449,7 @@
       {
         "title": "Create a Composio auth config with your credentials",
         "detail": "Enter client_id, client_secret and generic_id (the Bearer Token, required for app-only actions such as search). Keep or adjust the scopes, including offline.access.",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "5 min",
         "waitTime": "none",
         "dependsOn": [
@@ -558,7 +558,7 @@
       }
     ],
     "canDoInParallel": [
-      "Buying credits (step 4) while configuring the app's OAuth settings (steps 1–2)",
+      "Buying credits (step 4) while configuring the app's OAuth settings (steps 1\u20132)",
       "Reading the Developer Guidelines and Policy while setting up"
     ],
     "agentVsHuman": {
@@ -581,7 +581,7 @@
       "Developer Guidelines and Policy limits on automation or AI use (not checked)",
       "What end users see when the client ID is invalid (the probe showed no error text)",
       "Whether console.x.com requires login (the probe showed no wall, but the docs say you sign in)",
-      "The 20–40 minute effort figure is the researcher's estimate",
+      "The 20\u201340 minute effort figure is the researcher's estimate",
       "Prices may change; the console shows current rates"
     ],
     "nextAction": "Sign in at console.x.com with your X account, accept the Developer Agreement and create a Web App with OAuth 2.0 enabled and the Composio callback URL added."

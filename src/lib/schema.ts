@@ -13,7 +13,7 @@ export const Step = z.object({
   title: z.string(),
   detail: z.string(),
   owner: z.enum(["composio", "agent", "developer", "provider"]).describe(
-    "composio = handled by Composio managed auth; agent = an AI agent can do it (fill forms, read docs); developer = needs a human (login, company info, payment, legal); provider = waiting on the provider",
+    "composio = handled by Composio managed auth; agent = an AI agent can PREPARE it (draft text, gather URLs, fill a config template) but a human still submits secrets and confirms; developer = a human must perform it (login, entering client secrets, company info, payment, legal); provider = waiting on provider approval or review",
   ),
   activeEffort: z.string().describe("Hands-on time, e.g. '15 min'"),
   waitTime: z.string().describe("Calendar wait outside your control, e.g. 'none' or '3-6 weeks'"),

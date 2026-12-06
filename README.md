@@ -19,15 +19,17 @@ Flow: type an app → Composio facts → research + probes → guide at a sharea
 
 ## What it does
 
-1. **Integration explorer**: every OAuth toolkit in Composio's live catalogue, marked *Composio-managed* or *bring your own app*. At the time of writing that is 688 OAuth toolkits, **549 of which have no managed OAuth app**: the long tail is where developers get stuck.
+1. **Integration explorer**: every OAuth-capable toolkit in Composio's live catalogue (filtered by its actual auth schemes), marked *Composio-managed* or *own OAuth app needed*. At the time of writing that is 688 OAuth-capable Composio toolkits, **549 of which have no managed OAuth app**: the long tail is where developers get stuck.
 2. **Preflight (live agent)**: type any app name or website. The agent:
    - pulls **ground truth from the Composio API** (auth schemes, managed availability, managed scopes vs all scopes, the fields your own app needs);
    - researches **official provider docs** (web search + fetch) for review, verification, partner programs, quotas, user caps;
    - **tries the setup entry points** (`probe_url`): opens the developer console / app-creation page and calls the OAuth authorize URL with a dummy client id, and records what happened (login wall, `invalid_client`, etc.). That's where the agent stops and you take over;
    - writes a schema-validated guide and saves it at a shareable URL (`/guide/<id>`, plus `/api/guide/<id>` JSON so a coding agent can read the same plan).
-3. **Guide library**: pre-generated guides for apps with different setup challenges.
+3. **Guide library**, at two depths:
+   - **Researched guides** (5 in the repo, plus any generated live): agent research, probes, evidence per claim.
+   - **Catalogue guides** for every one of the 688 toolkits at `/guide/{slug}`: Composio auth availability, auth config and connection fields, scope counts, docs link, first setup steps, and approval requirements marked **unknown** with a one-click preflight. Built only from the Composio API, so nothing in them is generated. The depth is labelled on each page.
 
-Each guide leads with a one-line verdict, then: paths (managed vs own app, time to first connection vs time to public launch), dependency-ordered steps tagged *Composio handles / Agent can do / You do / Provider wait* with effort and wait separated, blockers with mitigations, requirements, what can run in parallel, **what we could not verify**, and an evidence log.
+Each guide leads with a one-line verdict, then: paths (managed vs own app, time to first connection vs time to public launch), dependency-ordered steps tagged *Composio handles / Agent can prepare / Developer must perform / Provider approval required* (no step claims the agent executes anything; that needs an implemented, tested operation) with effort and wait separated, blockers with mitigations, requirements, what can run in parallel, **what we could not verify**, and an evidence log.
 
 ## Key decisions
 
@@ -62,5 +64,5 @@ Environment:
 - Wait-time estimates come from docs and community reports, and can be stale. Each is labelled with its source.
 - Probes are unauthenticated HTTP requests; they show entry points and error behaviour, not a completed app registration.
 - Composio search is fuzzy; preflight only uses a toolkit on a confident name match, otherwise it researches the provider directly and says so.
-- A live preflight takes 2–4 minutes and costs a few cents to a dollar in API usage. No rate limiting or auth on the demo endpoint.
+- A live preflight takes 2–4 minutes and costs a few cents to a dollar in API usage. The endpoint caps request size (1 KB), concurrent runs (3) and runs per IP (5 per hour). The limits live in instance memory, so they reset on cold start and don't span instances; a shared store (KV) is the upgrade if traffic grows. There is no auth.
 - No credentials are stored or committed.

@@ -129,7 +129,7 @@ export async function generateGuide(query: string, emit: (e: AgentEvent) => void
     messages: [
       {
         role: "user",
-        content: `Turn this research into a readiness guide. Only state what the notes, probes or Composio facts support; put everything else in "uncertain". Evidence kind "probed" only for probe results below. Evidence "note" should quote the source sentence where the notes have one. Never state a gate that only community posts support as fact; put it under uncertain. Order steps so the developer can start now (Composio managed path first if available).
+        content: `Turn this research into a readiness guide. Only state what the notes, probes or Composio facts support; put everything else in "uncertain". Evidence kind "probed" only for probe results below. Evidence "note" should quote the source sentence where the notes have one. Never state a gate that only community posts support as fact; put it under uncertain. If a requirement depends on something you could not confirm (e.g. scope classification), phrase it as "may be required depending on X" in the verdict and paths, never as certain. Owner "agent" means the agent can only prepare; anything involving secrets the user has not provided, or submitting/testing, is "developer". Order steps so the developer can start now (Composio managed path first if available).
 
 APP: ${query}
 COMPOSIO FACTS (ground truth):\n${facts}

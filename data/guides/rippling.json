@@ -597,7 +597,7 @@
       {
         "title": "Configure the Composio auth config",
         "detail": "In Composio, enter client_id, client_secret and subdomain (the app slug). Add https://backend.composio.dev/api/v1/auth-apps/add to your app's allowed redirect URLs. Choose scopes (the default is companies.read).",
-        "owner": "agent",
+        "owner": "developer",
         "activeEffort": "15 min",
         "waitTime": "none",
         "dependsOn": [
