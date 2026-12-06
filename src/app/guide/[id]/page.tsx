@@ -217,9 +217,9 @@ async function CatalogueGuide({ slug }: { slug: string }) {
               : "Composio lists no OAuth scheme for this toolkit."}
         </p>
         <div className="mt-4 rounded-2xl border border-amber/30 bg-amber/5 p-4 text-sm">
-          <span className="font-semibold text-amber">Approval requirements: unknown. </span>
-          This page has not been researched. Run a preflight to check the provider&apos;s docs for review, verification or partner gates.
-          <Link href={`/?run=${encodeURIComponent(f.name)}`} className="ml-2 font-medium text-mint hover:underline">Run preflight →</Link>
+          <span className="font-semibold text-amber">Approval rules not researched yet. </span>
+          A preflight checks the provider&apos;s docs for review, verification or partner gates and saves the result for everyone.
+          <Link href={`/?run=${encodeURIComponent(f.name)}`} className="ml-2 inline-block rounded-full bg-mint px-3 py-1 text-xs font-medium text-mint-ink">Run preflight</Link>
         </div>
 
         <H>Authentication in Composio</H>

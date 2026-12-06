@@ -50,9 +50,14 @@ export default function Explorer({ toolkits, guides }: { toolkits: ToolkitSummar
                     </span>
                   </td>
                   <td className="p-3 text-right">
-                    {guides[t.slug]
-                      ? <a href={`/guide/${guides[t.slug]}`} className="text-mint hover:underline">Researched guide →</a>
-                      : <a href={`/guide/${t.slug}`} className="text-muted hover:text-mint hover:underline">Catalogue guide →</a>}
+                    {guides[t.slug] ? (
+                      <span className="flex flex-wrap justify-end gap-x-3 whitespace-nowrap">
+                        <a href={`/guide/${t.slug}`} className="text-muted hover:text-mint hover:underline">Catalogue guide</a>
+                        <a href={`/guide/${guides[t.slug]}`} className="text-mint hover:underline">Research guide →</a>
+                      </span>
+                    ) : (
+                      <a href={`/?run=${encodeURIComponent(t.name)}`} className="whitespace-nowrap rounded-full bg-mint px-3 py-1 text-xs font-medium text-mint-ink hover:opacity-90">Run preflight</a>
+                    )}
                   </td>
                 </tr>
               );

@@ -1,4 +1,5 @@
 import { generateGuide, type AgentEvent } from "@/lib/agent";
+import { revalidatePath } from "next/cache";
 import { saveGuide } from "@/lib/store";
 
 export const maxDuration = 300;
@@ -32,6 +33,7 @@ export async function POST(req: Request) {
       try {
         const g = await generateGuide(query.trim(), emit);
         await saveGuide(g);
+        revalidatePath("/"); // explorer shows the new guide to the next visitor
         emit({ type: "done", guide: g });
       } catch (e) {
         try { emit({ type: "error", message: (e as Error).message }); } catch {} // client may have left

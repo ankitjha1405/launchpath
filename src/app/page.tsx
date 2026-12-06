@@ -2,7 +2,7 @@ import Link from "next/link";
 import Explorer from "@/components/Explorer";
 import Preflight from "@/components/Preflight";
 import { listOAuthToolkits, type ToolkitSummary } from "@/lib/composio";
-import { listLibrary } from "@/lib/store";
+import { listLibrary, listLiveGuides } from "@/lib/store";
 
 export const revalidate = 3600;
 
@@ -15,11 +15,12 @@ function Badge({ children }: { children: React.ReactNode }) {
 }
 
 export default async function Home() {
-  const [library, toolkits] = await Promise.all([
+  const [library, live, toolkits] = await Promise.all([
     listLibrary(),
+    listLiveGuides(),
     listOAuthToolkits().catch(() => [] as ToolkitSummary[]),
   ]);
-  const guides = Object.fromEntries(library.filter((g) => g.composio).map((g) => [g.composio!.slug, g.id]));
+  const guides = { ...live, ...Object.fromEntries(library.filter((g) => g.composio).map((g) => [g.composio!.slug, g.id])) };
   const byo = toolkits.filter((t) => !t.managedSchemes.some((m) => m.includes("OAUTH"))).length;
 
   return (
@@ -65,7 +66,7 @@ export default async function Home() {
             <Badge>Guide library</Badge>
             <h2 className="mt-4 text-3xl font-semibold tracking-tight sm:text-4xl">Different apps, different kinds of hard</h2>
             <p className="mx-auto mt-3 max-w-xl text-muted">Every claim is labelled with its source. Anything we couldn&apos;t verify is listed, not hidden.</p>
-            <p className="mx-auto mt-2 max-w-xl text-sm text-dim">These {library.length} are researched in depth. Every one of the {toolkits.length || "600+"} toolkits in the explorer below also has a catalogue guide (Composio facts, fields, first steps, approval marked unknown).</p>
+            <p className="mx-auto mt-2 max-w-xl text-sm text-dim">These {library.length} are researched in depth. Every one of the {toolkits.length || "600+"} toolkits in the explorer below can be researched with one click: the result is saved, so the next visitor gets it instantly.</p>
           </div>
           <div className="mt-10 grid gap-4 sm:grid-cols-2">
             {library.map((g) => {

@@ -39,3 +39,22 @@ export async function listLibrary(): Promise<StoredGuide[]> {
     return [];
   }
 }
+
+/** Composio slug -> newest live-generated guide id in Blob (ids are "<slug>-<base36 time>"). */
+export async function listLiveGuides(): Promise<Record<string, string>> {
+  if (!hasBlob()) return {};
+  const { list } = await import("@vercel/blob");
+  const out: Record<string, [string, number]> = {};
+  try {
+    let cursor: string | undefined;
+    do {
+      const r = await list({ prefix: "guides/", cursor });
+      for (const b of r.blobs) {
+        const id = b.pathname.slice(7, -5), slug = id.replace(/-[a-z0-9]+$/, ""), t = +new Date(b.uploadedAt);
+        if (!out[slug] || out[slug][1] < t) out[slug] = [id, t];
+      }
+      cursor = r.cursor;
+    } while (cursor);
+  } catch {}
+  return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v[0]]));
+}
